@@ -20,7 +20,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css?family=Manrope:400|Plus+Jakarta+Sans:400" rel="stylesheet" />
       </head>
      
-      <body>
+      <body className="m-0 p-0 w-full min-h-screen overflow-x-hidden">
           <Header />
         {children}</body>
     </html>
