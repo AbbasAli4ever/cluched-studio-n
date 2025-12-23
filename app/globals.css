@@ -23,6 +23,20 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: 'Manrope';
+  src: url('/manrope-regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/manrope-regular.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
 @layer components {
   .all-\[unset\] {
     all: unset;

@@ -41,7 +41,7 @@ export const HeroBannerSection = () => {
       style={{ backgroundImage: "url('/hero.png')" }}
     >
       {/* Headings */}
-      <div className="mb-6 mt-12">
+      <div className="mb-6 mt-8">
         <h2
           className="text-white text-[75px] text-center leading-[100%] small-caps"
           style={{
@@ -72,8 +72,11 @@ export const HeroBannerSection = () => {
       </div>
 
       {/* Hero paragraph */}
-      <p className="font-sans font-normal text-white text-sm sm:text-base md:text-lg lg:text-lg max-w-[600px] mb-8 leading-6 sm:leading-7 md:leading-8">
-        Enter the ultimate <span className="font-bold">gaming studio</span>.
+      <p className="font-normal text-white text-sm sm:text-base md:text-lg lg:text-[16px] max-w-[600px] mb-8 leading-6 sm:leading-7 md:leading-6"
+        style={{
+          fontFamily: "'Manrope', sans-serif",
+        }}>
+        Enter the ultimate <span className="font-extrabold">gaming studio</span>.
         Every click opens a new world, every challenge is fresh, and every win
         is yours. Endless games. Instant fun. Next-level adventures. Designed
         for gamers who play to win.
@@ -125,7 +128,7 @@ export const HeroBannerSection = () => {
         alt="Group"
         width={41}
         height={42}
-        className="absolute top-[70%] left-1/2 -translate-x-1/2 sm:top-[796px]"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 "
       />
     </section>
   );

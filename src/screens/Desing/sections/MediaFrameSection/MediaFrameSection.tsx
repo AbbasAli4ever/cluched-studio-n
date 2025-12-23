@@ -1,15 +1,18 @@
-import React from "react";
+"use client"
+import React, { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { Button } from "../../../../components/ui/button";
 import { Card, CardContent } from "../../../../components/ui/card";
 
 const gamesData = [
   {
     id: 1,
-    title: "Chrono Blades",
+    title: "Neon Runners",
     description:
-      "A stealth action game where survival depends on light and shadow.",
-    image: "/rectangle-20.png",
-    vector: "/vector-36.svg",
+      "Race through cyberpunk streets in this high-speed action game.",
+    image: "/game-1.png",
+    vector: "/vector-36-1.svg",
     size: "small",
   },
   {
@@ -17,29 +20,248 @@ const gamesData = [
     title: "Project Eclipse",
     description:
       "A stealth action game where survival depends on light and shadow.",
-    image: "/rectangle-20-2.png",
+    image: "/game-1.png",
     vector: "/vector-36-1.svg",
     size: "large",
   },
   {
     id: 3,
-    title: "Mystic Skies",
+    title: "Void Legends",
     description:
-      "A stealth action game where survival depends on light and shadow.",
-    image: "/rectangle-20-1.png",
-    vector: "/vector-36.svg",
+      "Explore the mysteries of space in this epic adventure game.",
+    image: "/game-1.png",
+    vector: "/vector-36-1.svg",
     size: "small",
   },
 ];
 
 export const MediaFrameSection = () => {
+  const stripsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const titleRefs = useRef<(HTMLHeadingElement | null)[]>([]);
+  const containerRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const gradientRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const imageRefs = useRef<(HTMLImageElement | null)[]>([]);
+  const [activeCardIndex, setActiveCardIndex] = useState<number>(1); // Default to center card
+
+  useEffect(() => {
+    if (!sectionRef.current) return;
+
+    const strips = stripsRef.current.filter(Boolean);
+    const totalStrips = strips.length;
+    const halfPoint = Math.floor(totalStrips / 2);
+
+    // Set initial positions - left half from left, right half from right
+    strips.forEach((strip, index) => {
+      if (strip) {
+        if (index < halfPoint) {
+          // Left side strips - start from left
+          gsap.set(strip, { x: -1000, scaleX: 0.3 });
+        } else {
+          // Right side strips - start from right
+          gsap.set(strip, { x: 1000, scaleX: 0.3 });
+        }
+      }
+    });
+
+    // Create the animation with ScrollTrigger
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top 80%",
+        end: "top 30%",
+        toggleActions: "play none none none",
+      },
+    });
+
+    // Animate each strip individually with stagger
+    strips.forEach((strip, index) => {
+      if (strip) {
+        const delay = index * 0.05; // Stagger delay for each strip
+
+        tl.to(
+          strip,
+          {
+            x: 0,
+            scaleX: 1,
+            duration: 1.2,
+            ease: "elastic.out(0.2, 0.3)", // Lower elastic effect with reduced amplitude
+          },
+          delay
+        );
+      }
+    });
+
+    return () => {
+      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+    };
+  }, []);
+
+  // Animate cards and content when active card changes
+  useEffect(() => {
+    cardRefs.current.forEach((card, index) => {
+      if (card) {
+        const isActive = index === activeCardIndex;
+
+        // Animate card scale only (not opacity)
+        gsap.to(card, {
+          scale: isActive ? 1 : 0.75,
+          duration: 0.5,
+          ease: "power2.out",
+        });
+      }
+    });
+
+    // Animate background image opacity separately
+    imageRefs.current.forEach((image, index) => {
+      if (image) {
+        const isActive = index === activeCardIndex;
+
+        // Animate image opacity
+        gsap.to(image, {
+          opacity: isActive ? 1 : 0.4,
+          duration: 0.5,
+          ease: "power2.out",
+        });
+      }
+    });
+
+    // Animate the content container (description + button)
+    contentRefs.current.forEach((content, index) => {
+      if (content) {
+        const isActive = index === activeCardIndex;
+
+        if (isActive) {
+          // Slide up and fade in
+          gsap.to(content, {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: "power3.out",
+          });
+        } else {
+          // Slide down and fade out - increased distance
+          gsap.to(content, {
+            y: 200,
+            opacity: 0,
+            duration: 0.4,
+            ease: "power2.in",
+          });
+        }
+      }
+    });
+
+    // Animate the gradient background overlay separately
+    gradientRefs.current.forEach((gradient, index) => {
+      if (gradient) {
+        const isActive = index === activeCardIndex;
+
+        if (isActive) {
+          // Fade in and slide up the gradient background
+          gsap.to(gradient, {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: "power3.out",
+          });
+        } else {
+          // Fade out and slide down the gradient background
+          gsap.to(gradient, {
+            opacity: 0,
+            y: 50,
+            duration: 0.4,
+            ease: "power2.in",
+          });
+        }
+      }
+    });
+
+    // Animate the title position and keep opacity at 100%
+    titleRefs.current.forEach((title, index) => {
+      if (title) {
+        const isActive = index === activeCardIndex;
+
+        if (isActive) {
+          // Return to original position, maintain full opacity
+          gsap.to(title, {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: "power3.out",
+          });
+        } else {
+          // Slide down to near the bottom of the card, keep full opacity
+          gsap.to(title, {
+            y: 110,
+            opacity: 1, // Force opacity to 1 even when parent card has lower opacity
+            duration: 0.5,
+            ease: "power2.out",
+          });
+        }
+      }
+    });
+  }, [activeCardIndex]);
   return (
     <section className="relative w-full bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)] py-[200px]">
-      <img
-        className="absolute w-full top-0 left-0 h-[118px] object-cover"
-        alt="Decorative gradient"
-        src="/-group--1.png"
-      />
+     <div className="absolute w-full top-0 left-0 h-[138px] overflow-hidden pointer-events-none">
+        {/* Vignette effect - darker on sides */}
+
+        {/* Diagonal stripes container */}
+        <div className="absolute inset-0 flex gap-16 items-center justify-center">
+          <div
+            ref={(el) => (stripsRef.current[0] = el)}
+            className="w-[55px] h-full bg-[rgba(147,243,19,0.1)] skew-x-[25deg]"
+          />
+          <div
+            ref={(el) => (stripsRef.current[1] = el)}
+            className="w-[55px] h-full bg-[rgba(147,243,19,0.1)] skew-x-[25deg]"
+          />
+          <div
+            ref={(el) => (stripsRef.current[2] = el)}
+            className="w-[55px] h-full bg-[rgba(147,243,19,0.1)] skew-x-[25deg]"
+          />
+          <div
+            ref={(el) => (stripsRef.current[3] = el)}
+            className="w-[55px] h-full bg-[rgba(147,243,19,0.1)] skew-x-[25deg]"
+          />
+          <div
+            ref={(el) => (stripsRef.current[4] = el)}
+            className="w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
+          />
+          <div
+            ref={(el) => (stripsRef.current[5] = el)}
+            className="w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
+          />
+          <div
+            ref={(el) => (stripsRef.current[6] = el)}
+            className="w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
+          />
+          <div
+            ref={(el) => (stripsRef.current[7] = el)}
+            className="w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
+          />
+          <div
+            ref={(el) => (stripsRef.current[8] = el)}
+            className="w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
+          />
+          <div
+            ref={(el) => (stripsRef.current[9] = el)}
+            className="w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
+          />
+          <div
+            ref={(el) => (stripsRef.current[10] = el)}
+            className="w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
+          />
+          <div
+            ref={(el) => (stripsRef.current[11] = el)}
+            className="w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
+          />
+        </div>
+
+        {/* Top fade effect */}
+      </div>
 
       <div className="flex justify-center mb-[92px]">
         <h2 className="bg-[linear-gradient(180deg,rgba(235,243,210,1)_0%,rgba(193,246,17,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-transparent text-[56px] leading-[72.8px] whitespace-nowrap text-center tracking-[0]">
@@ -47,93 +269,112 @@ export const MediaFrameSection = () => {
         </h2>
       </div>
 
-      <div className="flex justify-center items-end gap-[35.7px] px-[175px]">
-        {gamesData.map((game) => (
-          <Card
-            key={game.id}
-            className={`relative overflow-hidden bg-transparent border-0 ${
-              game.size === "large"
-                ? "w-[427.42px] h-[558.04px]"
-                : "w-[295.38px] h-[385.66px]"
-            }`}
-          >
-            <CardContent className="p-0 relative w-full h-full">
-              <img
-                className={`absolute top-0 right-px ${
-                  game.size === "large"
-                    ? "w-[104px] h-[558px]"
-                    : "w-[73px] h-[386px]"
-                }`}
-                alt="Decorative vector"
-                src={game.vector}
-              />
-
-              <img
-                className={`absolute left-0 object-cover ${
-                  game.size === "large"
-                    ? "w-[calc(100%_-_5px)] top-0.5 h-[556px]"
-                    : "w-[calc(100%_-_4px)] top-px h-96"
-                }`}
-                alt={game.title}
-                src={game.image}
-              />
-
+      <div
+        className="flex justify-center items-end"
+        onMouseLeave={() => setActiveCardIndex(1)} // Reset to center when mouse leaves container
+      >
+        {gamesData.map((game, index) => {
+          return (
+            <div
+              key={game.id}
+              ref={(el) => (cardRefs.current[index] = el)}
+              className="relative overflow-visible bg-transparent border-0 w-[427.42px] h-[558.04px] cursor-pointer"
+              onMouseEnter={() => setActiveCardIndex(index)}
+            >
+              <Card className="relative overflow-visible bg-transparent border-0 w-full h-full">
+              <CardContent className="p-0 relative w-full h-full">
+              {/* Gradient border container with clipped corner */}
               <div
-                className={`absolute left-0 bottom-0 flex flex-col items-start justify-end ${
-                  game.size === "large"
-                    ? "w-[calc(100%_-_6px)] h-[450px] gap-[28.44px] pt-[88.86px] pb-[28.44px] px-[28.44px] bg-[linear-gradient(3deg,rgba(0,0,0,1)_13%,rgba(0,0,0,1)_46%,rgba(3,8,11,0.57)_70%,rgba(66,101,119,0)_100%)]"
-                    : "w-[calc(100%_-_4px)] h-[228px] gap-[19.65px] pt-[61.41px] pb-[19.65px] px-[19.65px] bg-[linear-gradient(0deg,rgba(0,0,0,1)_0%,rgba(8,12,15,0.88)_39%,rgba(17,27,31,0.74)_64%,rgba(66,101,119,0)_100%)]"
-                }`}
+                className="absolute inset-0 p-[1px] bg-[linear-gradient(180deg,#EBF3D2_0%,#C1F611_100%)] z-[1]"
+                style={{
+                  clipPath: "polygon(0 0, calc(100% - 100px) 0, 100% 100px, 100% 100%, 0 100%)",
+                }}
               >
+                {/* Inner container with clipped corner */}
                 <div
-                  className={`flex flex-col items-start justify-center w-full ${
-                    game.size === "large" ? "gap-[14.22px]" : "gap-[9.83px]"
-                  }`}
+                  className="w-full h-full bg-black relative z-[2]"
+                  style={{
+                    clipPath: "polygon(0 0, calc(100% - 100px) 0, 100% 100px, 100% 100%, 0 100%)",
+                  }}
                 >
+                  {/* Background image */}
+                  <img
+                    ref={(el) => (imageRefs.current[index] = el)}
+                    className="absolute inset-0 w-full h-full object-cover z-[3]"
+                    alt={game.title}
+                    src={game.image}
+                  />
+                </div>
+              </div>
+
+              {/* Decorative vertical vector line on the right - follows the diagonal cut */}
+              <div
+                className="absolute -top-[4px] -right-2 w-[102px] h-[561px] pointer-events-none z-10"
+              >
+                <svg
+                  className="absolute top-0 right-0 w-full h-full"
+                  viewBox="0 0 102 558"
+                  preserveAspectRatio="xMidYMid meet"
+                >
+                  <defs>
+                    <linearGradient id="vectorGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor="#EBF3D2" />
+                      <stop offset="100%" stopColor="#C1F611" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M 0 0 L 2 1 L 100 100 L 100 558 L 98 558 L 98 102 L 0 3.5 Z"
+                    fill="url(#vectorGradient)"
+                  />
+                </svg>
+              </div>
+
+              {/* Gradient Background - Separate layer */}
+              <div
+                ref={(el) => (gradientRefs.current[index] = el)}
+                className="absolute overflow-hidden left-[1px] bottom-[1px] w-[calc(100%-2px)] h-[449px] bg-[linear-gradient(3deg,rgba(0,0,0,1)_13%,rgba(0,0,0,1)_46%,rgba(3,8,11,0.57)_70%,rgba(66,101,119,0)_100%)] z-[5] pointer-events-none"
+              />
+
+              {/* Content Container - Above gradient */}
+              <div
+                ref={(el) => (containerRefs.current[index] = el)}
+                className="absolute overflow-hidden left-[1px] bottom-[1px] flex flex-col items-start justify-end w-[calc(100%-2px)] h-[449px] pb-[28.44px] px-[28.44px] z-[6]"
+              >
+                <div className="flex flex-col gap-[4.44px] w-full">
+                  {/* Title - Slides down on inactive cards */}
                   <h3
-                    className={`w-full [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-[#ffffff] tracking-[0] ${
-                      game.size === "large"
-                        ? "text-[28.4px] leading-[37.0px]"
-                        : "text-[19.7px] leading-[25.5px]"
-                    }`}
+                    ref={(el) => (titleRefs.current[index] = el)}
+                    className="w-full [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-[#ffffff] tracking-[0] text-[28.4px] leading-[34.1px]"
+                   style={{
+            fontFamily: "'Hitmarker Normal', sans-serif",
+            fontWeight: 700,
+          }}
                   >
                     {game.title}
                   </h3>
 
-                  <p
-                    className={`w-full [font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-[#ffffff] tracking-[-0.14px] ${
-                      game.size === "large"
-                        ? "text-[14.2px] leading-[22.7px]"
-                        : "text-[9.8px] leading-[15.7px] opacity-0"
-                    }`}
+                  {/* Content - Slides down when inactive */}
+                  <div
+                    ref={(el) => (contentRefs.current[index] = el)}
+                    className="flex flex-col items-start justify-center w-full gap-[14.22px]"
                   >
-                    {game.description}
-                  </p>
-                </div>
+                    <p className="w-full [font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-[#ffffff] tracking-[-0.14px] text-[14.2px] leading-[22.7px]">
+                      {game.description}
+                    </p>
 
-                <Button
-                  className={`relative overflow-hidden bg-[url(/frame-9-${
-                    game.size === "large" ? "4" : "2"
-                  }.svg)] bg-[100%_100%] bg-no-repeat border-0 hover:opacity-90 ${
-                    game.size === "large"
-                      ? "w-[214.15px] h-[53.32px]"
-                      : "w-[148px] h-[36.85px]"
-                  }`}
-                >
-                  <span
-                    className={`[font-family:'Hitmarker_Condensed-Regular',Helvetica] font-normal text-[#031400] text-center tracking-[0] whitespace-nowrap ${
-                      game.size === "large"
-                        ? "text-[17.8px] leading-[16.0px]"
-                        : "text-[12.3px] leading-[11.1px]"
-                    }`}
-                  >
-                    GET NOTIFIED
-                  </span>
-                </Button>
+                    <Button className="relative overflow-hidden bg-[url(/frame-9-4.svg)] bg-[100%_100%] bg-no-repeat border-0 hover:opacity-90 w-[214.15px] h-[53.32px]">
+                      <span className="[font-family:'Hitmarker_Condensed-Regular',Helvetica] font-normal text-[#031400] text-center tracking-[0] whitespace-nowrap text-[17.8px] leading-[16.0px]">
+                        GET NOTIFIED
+                      </span>
+                    </Button>
+                  </div>
+                </div>
               </div>
             </CardContent>
           </Card>
-        ))}
+          </div>
+          );
+        })}
       </div>
     </section>
   );
