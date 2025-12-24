@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "aos/dist/aos.css";
 import { Header } from "@/screens/Desing/sections/Header/Header";
+import AOSInit from "@/components/AOSInit";
 
 export const metadata: Metadata = {
   title: "Clutched Studia",
@@ -19,10 +21,12 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css?family=Manrope:400|Plus+Jakarta+Sans:400" rel="stylesheet" />
       </head>
-     
+
       <body className="m-0 p-0 w-full min-h-screen overflow-x-hidden">
-          <Header />
-        {children}</body>
+        <AOSInit />
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }

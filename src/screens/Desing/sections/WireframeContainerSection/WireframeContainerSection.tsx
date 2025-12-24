@@ -52,7 +52,7 @@ export const WireframeContainerSection = () => {
   }, []);
 
   return (
-    <section className="relative w-full h-[1024px] bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)]">
+    <section className="relative w-full h-[1024px] bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)]" data-aos="slide-up" data-aos-delay="0">
       <div className="relative bg-[#000000] h-full w-full overflow-hidden">
         {/* Background Images with Slide Animation */}
         {testimonials.map((testimonial, index) => {

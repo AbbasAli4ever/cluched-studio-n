@@ -46,18 +46,21 @@ export const FeaturedComponentsSection = () => {
         {/* Main Content Container */}
         <div className="flex flex-col items-start w-full max-w-[1041px] gap-10">
           {/* Heading */}
-          <div className="flex w-full">
+          <div className="flex w-full overflow-hidden">
             <h2 className="bg-[linear-gradient(180deg,rgba(235,243,210,1)_0%,rgba(193,246,17,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-transparent text-[56px] leading-[72.8px] tracking-[0]" 
               style={{
             fontFamily: "'Hitmarker Normal', sans-serif",
             fontWeight: 700,
-          }}>
-              Upcoming Games
+          }}  data-aos="slide-down"
+          data-aos-delay="0">
+              About Clutched Studio
             </h2>
           </div>
 
           {/* Description */}
-          <div className="flex w-full">
+          <div className="overflow-hidden">
+          <div className="flex w-full"  data-aos="slide-up"
+          data-aos-delay="0">
             <p className="[font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-[#ffffff] text-xl tracking-[-0.20px] leading-8">
               What started as a simple idea has grown into something extraordinary.
               Through the passion, dedication, and creativity of our skilled team,
@@ -71,21 +74,26 @@ export const FeaturedComponentsSection = () => {
               create something entirely unique with each click.
             </p>
           </div>
+          </div>
 
           {/* Learn More Link */}
           <a
             href="#"
-            className="flex items-center gap-1"
+            className="flex items-center gap-1 overflow-hidden"
+
           >
             <span className="[font-family:'Hitmarker_Condensed-Regular',Helvetica] font-normal text-white text-xl text-center tracking-[0] leading-[18px] underline whitespace-nowrap"
             style={{
             fontFamily: "'Hitmarker Condensed', sans-serif",
             fontWeight: 400,
-          }}>
+          }}
+           data-aos="slide-up"
+          data-aos-delay="0">
               LEARN MORE
             </span>
 
-            <div className="flex items-center justify-center w-[30px] h-7">
+            <div className="flex items-center justify-center w-[30px] h-7" data-aos="slide-up"
+          data-aos-delay="0">
               <img
                 className="w-2.5 h-4"
                 alt="Vector"
@@ -95,7 +103,7 @@ export const FeaturedComponentsSection = () => {
           </a>
 
           {/* Stats Card */}
-          <Card className="w-full mt-8 bg-[#ffffff1a] backdrop-blur-[2.0px] backdrop-brightness-[110%] [-webkit-backdrop-filter:blur(2.0px)_brightness(110%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.40),inset_1px_0_0_rgba(255,255,255,0.32),inset_0_-1px_1px_rgba(0,0,0,0.13),inset_-1px_0_1px_rgba(0,0,0,0.11)] border-0">
+          <Card   data-aos="zoom-in" data-aos-delay="0" className="w-full mt-8 bg-[#ffffff1a] backdrop-blur-[2.0px] backdrop-brightness-[110%] [-webkit-backdrop-filter:blur(2.0px)_brightness(110%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.40),inset_1px_0_0_rgba(255,255,255,0.32),inset_0_-1px_1px_rgba(0,0,0,0.13),inset_-1px_0_1px_rgba(0,0,0,0.11)] border-0">
             <CardContent className="flex items-center justify-between px-8 md:px-[200px] py-5">
               {stats.map((stat, statIndex) => (
           <div key={statIndex} className="flex flex-col items-center ">

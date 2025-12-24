@@ -37,62 +37,79 @@ export const HeroBannerSection = () => {
 
   return (
     <section
-      className="relative w-full min-h-[110vh] bg-cover bg-center flex flex-col items-center justify-center text-center px-4 sm:px-6 md:px-12"
+      className="relative w-full min-h-[100vh] bg-cover bg-center flex flex-col items-center justify-center text-center px-4 sm:px-6 md:px-12"
       style={{ backgroundImage: "url('/hero.png')" }}
     >
       {/* Headings */}
       <div className="mb-6 mt-8">
-        <h2
-          className="text-white text-[75px] text-center leading-[100%] small-caps"
-          style={{
-            fontFamily: "'Hitmarker Normal', sans-serif",
-            fontWeight: 700,
-          }}
-        >
-          One Studio
-        </h2>
-        <h2
-          className="text-[#B6F500] text-[75px] text-center leading-[100%]  small-caps"
-          style={{
-            fontFamily: "'Hitmarker Normal', sans-serif",
-            fontWeight: 700,
-          }}
-        >
-          ENDLESS GAMES
-        </h2>
-        <h3
-          className="text-white text-lg sm:text-xl md:text-2xl lg:text-3xl mt-2 tracking-wide text-center"
-          style={{
-            fontFamily: "'Hitmarker Normal', sans-serif",
-            fontWeight: 400,
-          }}
-        >
-          Infinite worlds to explore
-        </h3>
+        <div className="overflow-hidden">
+          <div data-aos="slide-down"
+            data-aos-delay="0">
+          <h2
+          
+            className="text-white text-[75px] text-center leading-[100%] small-caps"
+            style={{
+              fontFamily: "'Hitmarker Normal', sans-serif",
+              fontWeight: 700,
+            }}
+          >
+            One Studio
+          </h2>
+        
+          <h2
+           
+            className="text-[#B6F500] text-[75px] text-center leading-[100%]  small-caps"
+            style={{
+              fontFamily: "'Hitmarker Normal', sans-serif",
+              fontWeight: 700,
+            }}
+          >
+            ENDLESS GAMES
+          </h2>
+          </div>
+        </div>
+        <div className="overflow-hidden mt-2">
+          <h3
+            className="text-white text-lg sm:text-xl md:text-2xl lg:text-3xl tracking-wide text-center"
+            style={{
+              fontFamily: "'Hitmarker Normal', sans-serif",
+              fontWeight: 400,
+            }}
+            data-aos="slide-up"
+            data-aos-delay="0"
+          >
+            Infinite worlds to explore
+          </h3>
+        </div>
       </div>
 
       {/* Hero paragraph */}
-      <p className="font-normal text-white text-sm sm:text-base md:text-lg lg:text-[16px] max-w-[600px] mb-8 leading-6 sm:leading-7 md:leading-6"
-        style={{
-          fontFamily: "'Manrope', sans-serif",
-        }}>
-        Enter the ultimate <span className="font-extrabold">gaming studio</span>.
-        Every click opens a new world, every challenge is fresh, and every win
-        is yours. Endless games. Instant fun. Next-level adventures. Designed
-        for gamers who play to win.
-      </p>
+      <div className="overflow-hidden max-w-[600px] mb-8">
+        <p className="font-normal text-white text-sm sm:text-base md:text-lg lg:text-[16px] leading-6 sm:leading-7 md:leading-6"
+          style={{
+            fontFamily: "'Manrope', sans-serif",
+          }}
+          data-aos="slide-up"
+          data-aos-delay="0">
+          Enter the ultimate <span className="font-extrabold">gaming studio</span>.
+          Every click opens a new world, every challenge is fresh, and every win
+          is yours. Endless games. Instant fun. Next-level adventures. Designed
+          for gamers who play to win.
+        </p>
+      </div>
 
       {/* Buttons */}
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-16">
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-16" data-aos="fade-up"
+            data-aos-delay="0">
         {/* START PLAYING */}
-        <SolidButton icon="/vector.svg" text="START PLAYING" />
+        <SolidButton icon="/vector.svg" text="START PLAYING" href="https://play.google.com/store/apps/details?id=com.SwiftNine.ProjectDellingr"/>
 
         {/* EXPLORE GAMES */}
         <OutlinedButton icon="/icon-1.svg" text="EXPLORE GAMES" />
       </div>
 
       {/* Stats section */}
-      <div className="flex flex-wrap justify-center gap-6 md:gap-24">
+      {/* <div className="flex flex-wrap justify-center gap-6 md:gap-24">
         {stats.map((stat, statIndex) => (
           <div key={statIndex} className="flex flex-col items-center ">
             <div className="font-bold text-white text-[28px] sm:text-[40px] leading-[36px] sm:leading-[52px] text-center"
@@ -120,7 +137,7 @@ export const HeroBannerSection = () => {
             </div>
           </div>
         ))}
-      </div>
+      </div> */}
 
       {/* Floating image */}
       <Image

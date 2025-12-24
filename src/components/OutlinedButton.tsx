@@ -1,23 +1,32 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 interface OutlinedButtonProps {
   icon?: string;
   text: string;
   onClick?: () => void;
+  href?: string;
   className?: string;
+  styling?: boolean;
+  borderColor?: string;
+  textColor?: string;
 }
 
 export const OutlinedButton: React.FC<OutlinedButtonProps> = ({
   icon,
   text,
   onClick,
+  href,
   className = "",
+  styling = true,
+  borderColor = "#C1F611",
+  textColor = "#C1F611",
 }) => {
   return (
    <div className={`relative w-56 sm:w-64 h-[60px] sm:h-[63px] ${className}`}>
          {/* Top-left corner border */}
-         <svg
+        {styling && (<svg
            className="absolute -top-2 -left-1"
            width="80"
            height="60"
@@ -37,9 +46,11 @@ export const OutlinedButton: React.FC<OutlinedButtonProps> = ({
              strokeWidth="2"
              strokeLinecap="round"
            />
-         </svg>
-   
+         </svg>)}
          {/* Bottom-right corner border */}
+        {styling && (
+   
+        
          <svg
            className="absolute -bottom-2 -right-1"
            width="80"
@@ -60,8 +71,8 @@ export const OutlinedButton: React.FC<OutlinedButtonProps> = ({
              strokeWidth="2"
              strokeLinecap="round"
            />
-         </svg>
-   
+         </svg>)
+}
          {/* Border outline SVG */}
          <svg
            className="absolute inset-0 w-full h-full pointer-events-none"
@@ -72,30 +83,62 @@ export const OutlinedButton: React.FC<OutlinedButtonProps> = ({
          >
            <path
              d="M 18 0 L 256 0 L 238 63 L 0 63 Z"
-             stroke="#C1F611"
+             stroke={borderColor}
              strokeWidth="2"
              fill="none"
            />
          </svg>
 
          {/* Button content */}
-         <button
-           onClick={onClick}
-           className="w-full h-full flex items-center justify-center gap-2 bg-transparent relative z-10"
-         >
-           {icon && (
-             <Image
-               src={icon}
-               alt="Button Icon"
-               width={20}
-               height={20}
-               className="w-5 h-5 sm:w-6 sm:h-6"
-             />
-           )}
-           <span className="font-[Hitmarker_Condensed-Regular] text-[#b6f500] text-base sm:text-xl whitespace-nowrap">
-             {text}
-           </span>
-         </button>
+         {href ? (
+           <Link
+             href={href}
+             className="w-full h-full flex items-center justify-center gap-2 bg-transparent relative z-10"
+           >
+             {icon && (
+               <Image
+                 src={icon}
+                 alt="Button Icon"
+                 width={20}
+                 height={20}
+                 className="w-5 h-5 sm:w-6 sm:h-6"
+               />
+             )}
+             <span
+               className="font-[Hitmarker_Condensed-Regular] text-base sm:text-xl whitespace-nowrap"
+               style={{ color: textColor,
+                fontFamily: "'Hitmarker Condensed', sans-serif",
+              fontWeight: 400,
+                }}
+             >
+               {text}
+             </span>
+           </Link>
+         ) : (
+           <button
+             onClick={onClick}
+             className="w-full h-full flex items-center justify-center gap-2 bg-transparent relative z-10"
+           >
+             {icon && (
+               <Image
+                 src={icon}
+                 alt="Button Icon"
+                 width={20}
+                 height={20}
+                 className="w-5 h-5 sm:w-6 sm:h-6"
+               />
+             )}
+             <span
+               className="font-[Hitmarker_Condensed-Regular] text-base sm:text-xl whitespace-nowrap"
+               style={{ color: textColor,
+                fontFamily: "'Hitmarker Condensed', sans-serif",
+              fontWeight: 400,
+                }}
+             >
+               {text}
+             </span>
+           </button>
+         )}
        </div>
   );
 };

@@ -9,34 +9,28 @@ gsap.registerPlugin(ScrollTrigger);
 const platformIcons = [
   {
     type: "custom",
-    content: (
-      <div className="relative w-[75px] h-[75px]">
-        <div className="relative top-[calc(50.00%_-_32px)] left-[calc(50.00%_-_24px)] w-[50px] h-[66px]">
-          <img
-            className="absolute top-0 left-[17px] w-[33px] h-[66px]"
-            alt="Mask group"
-            src="/mask-group.png"
-          />
-          <div className="absolute top-[calc(50.00%_-_17px)] left-[calc(50.00%_-_25px)] w-[34px] h-[34px] bg-white rounded-[17px] border border-solid border-[#ffffff]" />
-        </div>
-      </div>
-    ),
+    src: "/steamdeck.png",
+    anim: "fade-right",
   },
   {
     type: "image",
     src: "/image-5.png",
+    anim: "fade-up-right",
   },
   {
     type: "image",
     src: "/image-3.png",
+    anim: "fade-up",
   },
   {
     type: "image",
     src: "/image-4.png",
+    anim: "fade-up-left",
   },
   {
     type: "image",
     src: "/image-6.png",
+    anim: "fade-left",
   },
 ];
 
@@ -70,7 +64,7 @@ export const DesktopFeaturesSection = () => {
         trigger: sectionRef.current,
         start: "top 80%",
         end: "top 30%",
-        toggleActions: "play none none none",
+        toggleActions: "restart none restart none",
       },
     });
 
@@ -149,29 +143,30 @@ export const DesktopFeaturesSection = () => {
                 />
               ))}
             </div>
-
+<div className="overflow-hidden">
             <h2 className="w-full text-[56px] text-center leading-[72.8px] [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-white tracking-[0]"  style={{
             fontFamily: "'Hitmarker Normal', sans-serif",
             fontWeight: 700,
-          }}>
+          }}
+          data-aos="slide-down" data-aos-delay="0">
               Play Anywhere
             </h2>
+            </div>
           </div>
-
-          <p className="w-full max-w-[600px] bg-[linear-gradient(180deg,rgba(255,255,255,1)_0%,rgba(153,153,153,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-transparent text-xl text-center tracking-[0] leading-8">
+<div className="overflow-hidden">
+          <p className="w-full max-w-[600px] bg-[linear-gradient(180deg,rgba(255,255,255,1)_0%,rgba(153,153,153,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-transparent text-xl text-center tracking-[0] leading-8"  data-aos="slide-up" data-aos-delay="0">
             High-performance gaming tailored for the most popular platforms. We
             develop natively for mobile and PC to deliver the best possible
             player experience
           </p>
+          </div>
 
           <div className="flex items-center justify-center gap-4 mt-[30px]">
             {platformIcons.map((icon, index) => (
-              <div key={index} className="platform-card flex items-center justify-center w-[180px] h-[180px]">
+              <div key={index} className="platform-card flex items-center justify-center w-[180px] h-[180px]" data-aos={icon.anim} data-aos-delay="0">
                 <div className="platform-card__glow" aria-hidden />
                 <div className="platform-card__inner inline-flex items-center justify-center w-full h-full [background:linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(14,14,14,1)_60%,rgba(33,38,15,1)_100%)]">
-                  {icon.type === "custom" ? (
-                    icon.content
-                  ) : (
+                  {(
                     <div
                       className="w-[75px] h-[75px] bg-[100%_100%]"
                       style={{ backgroundImage: `url(${icon.src})` }}

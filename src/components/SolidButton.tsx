@@ -1,10 +1,12 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 interface SolidButtonProps {
   icon?: string;
   text: string;
   onClick?: () => void;
+  href?: string;
   className?: string;
 }
 
@@ -12,6 +14,7 @@ export const SolidButton: React.FC<SolidButtonProps> = ({
   icon,
   text,
   onClick,
+  href,
   className = "",
 }) => {
   return (
@@ -70,27 +73,57 @@ export const SolidButton: React.FC<SolidButtonProps> = ({
           clipPath: 'polygon(7% 0%, 100% 0%, 93% 100%, 0% 100%)'
         }}
       >
-        <button
-          onClick={onClick}
-          className="w-full h-full flex items-center justify-center gap-2"
-          style={{
-            background: 'radial-gradient(50% 50% at 50% 50%, #98CD00 0%, #B6F500 100%)',
-            clipPath: 'polygon(7% 0%, 100% 0%, 93% 100%, 0% 100%)'
-          }}
-        >
-          {icon && (
-            <Image
-              src={icon}
-              alt="Button Icon"
-              width={20}
-              height={20}
-              className="w-5 h-5 sm:w-6 sm:h-6"
-            />
-          )}
-          <span className="font-[Hitmarker_Condensed-Regular] font-normal text-base sm:text-xl text-transparent bg-clip-text bg-gradient-to-b from-black to-[#0E0E0E]">
-            {text}
-          </span>
-        </button>
+        {href ? (
+          <Link
+            href={href}
+            className="w-full h-full flex items-center justify-center gap-2"
+            style={{
+              background: 'radial-gradient(50% 50% at 50% 50%, #98CD00 0%, #B6F500 100%)',
+              clipPath: 'polygon(7% 0%, 100% 0%, 93% 100%, 0% 100%)'
+            }}
+          >
+            {icon && (
+              <Image
+                src={icon}
+                alt="Button Icon"
+                width={20}
+                height={20}
+                className="w-5 h-5 sm:w-6 sm:h-6"
+              />
+            )}
+            <span className="font-[Hitmarker_Condensed-Regular] font-normal text-base sm:text-xl text-transparent bg-clip-text bg-gradient-to-b from-black to-[#0E0E0E]" style={{
+              fontFamily: "'Hitmarker Condensed', sans-serif",
+              fontWeight: 400,
+            }}>
+              {text}
+            </span>
+          </Link>
+        ) : (
+          <button
+            onClick={onClick}
+            className="w-full h-full flex items-center justify-center gap-2"
+            style={{
+              background: 'radial-gradient(50% 50% at 50% 50%, #98CD00 0%, #B6F500 100%)',
+              clipPath: 'polygon(7% 0%, 100% 0%, 93% 100%, 0% 100%)'
+            }}
+          >
+            {icon && (
+              <Image
+                src={icon}
+                alt="Button Icon"
+                width={20}
+                height={20}
+                className="w-5 h-5 sm:w-6 sm:h-6"
+              />
+            )}
+            <span className="font-[Hitmarker_Condensed-Regular] font-normal text-base sm:text-xl text-transparent bg-clip-text bg-gradient-to-b from-black to-[#0E0E0E]" style={{
+              fontFamily: "'Hitmarker Condensed', sans-serif",
+              fontWeight: 400,
+            }}>
+              {text}
+            </span>
+          </button>
+        )}
       </div>
     </div>
   );

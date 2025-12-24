@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { Button } from "../../../../components/ui/button";
+import { SolidButton2 } from "@/components/SolidButton2";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -94,12 +94,13 @@ export const ContentWrapperSection = () => {
             <div
               key={`column-${columnIndex}`}
               ref={ref}
-              className={`flex flex-col items-start gap-4 ${column.opacity} rotate-12 will-change-transform`}
+              className={`flex flex-col items-start gap-4 rotate-12 will-change-transform`}
             >
               {column.images.map((image, imageIndex) => (
                 <img
                   key={`image-${columnIndex}-${imageIndex}`}
-                  className="w-[300px] h-[400px] object-cover rounded-lg opacity-50"
+                  className="w-[300px] h-[400px] object-cover rounded-lg"
+                  style={{ opacity: 0.5 }}
                   alt={image.alt}
                   src={image.src}
                 />
@@ -109,11 +110,13 @@ export const ContentWrapperSection = () => {
         })}
       </div>
 
-      <div className="w-[392px] absolute top-[250px] left-[200px] h-16 flex flex-col gap-4">
+      <div className="w-[392px] absolute top-[250px] left-[200px] flex flex-col gap-4 overflow-hidden" >
+        
         <h2 className="w-full text-[56px] text-[#ffffff] font-bold leading-[62.8px] tracking-[0] text-start "  style={{
             fontFamily: "'Hitmarker Normal', sans-serif",
             fontWeight: 700,
-          }}>
+          }}
+          data-aos="slide-down" data-aos-delay="0">
               Your Next<br/>
             
         
@@ -122,15 +125,13 @@ export const ContentWrapperSection = () => {
             </span>
             Starts Here
             </h2>
-        <h5 className="w-[392px] bg-[linear-gradient(180deg,rgba(255,255,255,1)_0%,rgba(153,153,153,1)_100%)] h-16 [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-transparent text-xl tracking-[0] leading-8">
+           <div className="overflow-hidden">
+        <h5 data-aos="slide-up" data-aos-delay="0" className="w-[392px] bg-[linear-gradient(180deg,rgba(255,255,255,1)_0%,rgba(153,153,153,1)_100%)] h-16 [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-transparent text-xl tracking-[0] leading-8">
           Thousands of worlds. Endless challenges. One place to play them all.
         </h5>
-        <div className="inline-flex items-center">
-        <Button className="relative w-[241px] h-[60px] bg-[url(/frame-9.svg)] bg-[100%_100%] hover:opacity-90 transition-opacity">
-          <span className="text-xl leading-[18px] [font-family:'Hitmarker_Condensed-Regular',Helvetica] font-normal text-[#031400] text-center tracking-[0] whitespace-nowrap">
-            START PLAYING
-          </span>
-        </Button>
+        </div>
+        <div className="inline-flex items-center" data-aos="fade-up-right" data-aos-delay="0">
+        <SolidButton2 text="START PLAYING" href="https://play.google.com/store/apps/details?id=com.SwiftNine.ProjectDellingr"/>
       </div>
       </div>
 

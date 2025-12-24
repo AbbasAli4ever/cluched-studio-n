@@ -229,19 +229,23 @@ export const WireframeDisplaySection = () => {
       <div ref={sectionRef} className="relative">
         <div className="container mx-auto px-[200px] py-[200px]">
           <div className="flex flex-col gap-3 mb-[31px]">
+            <div className="overflow-hidden" data-aos="slide-down" data-aos-delay="0">
             <div className="[font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-[#9e9e9e] text-xl tracking-[0] leading-[36.6px]">
               BUILT FOR PLAYERS
             </div>
-
+            </div>
+<div className="overflow-hidden">
             <h2
               className="[font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-white text-[56px] tracking-[0] leading-[61.6px] max-w-[510px]"
               style={{
                 fontFamily: "'Hitmarker Normal', sans-serif",
                 fontWeight: 700,
               }}
+               data-aos="slide-down" data-aos-delay="0"
             >
               What you can Expect
             </h2>
+            </div>
           </div>
 
           <div className="flex gap-[223px] items-start">

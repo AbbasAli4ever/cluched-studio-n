@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { Button } from "../../../../components/ui/button";
 import { Card, CardContent } from "../../../../components/ui/card";
+import { SolidButton2 } from "@/components/SolidButton2";
 
 const gamesData = [
   {
@@ -72,7 +73,7 @@ export const MediaFrameSection = () => {
         trigger: sectionRef.current,
         start: "top 80%",
         end: "top 30%",
-        toggleActions: "play none none none",
+        toggleActions: "restart none restart none",
       },
     });
 
@@ -196,15 +197,15 @@ export const MediaFrameSection = () => {
           gsap.to(title, {
             y: 110,
             opacity: 1, // Force opacity to 1 even when parent card has lower opacity
-            duration: 0.5,
-            ease: "power2.out",
+            duration: 0.4,
+            ease: "power2.in",
           });
         }
       }
     });
   }, [activeCardIndex]);
   return (
-    <section className="relative w-full bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)] py-[200px]">
+    <section ref={sectionRef} className="relative w-full bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)] py-[200px]">
      <div className="absolute w-full top-0 left-0 h-[138px] overflow-hidden pointer-events-none">
         {/* Vignette effect - darker on sides */}
 
@@ -263,15 +264,20 @@ export const MediaFrameSection = () => {
         {/* Top fade effect */}
       </div>
 
-      <div className="flex justify-center mb-[92px]">
-        <h2 className="bg-[linear-gradient(180deg,rgba(235,243,210,1)_0%,rgba(193,246,17,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-transparent text-[56px] leading-[72.8px] whitespace-nowrap text-center tracking-[0]">
+      <div className="flex justify-center mb-[92px] overflow-hidden">
+        <h2 className="bg-[linear-gradient(180deg,rgba(235,243,210,1)_0%,rgba(193,246,17,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-transparent text-[56px] leading-[72.8px] whitespace-nowrap text-center tracking-[0]"
+         style={{
+            fontFamily: "'Hitmarker Normal', sans-serif",
+            fontWeight: 700,
+          }} data-aos="slide-down" data-aos-delay="0">
           Upcoming Games
         </h2>
       </div>
 
       <div
         className="flex justify-center items-end"
-        onMouseLeave={() => setActiveCardIndex(1)} // Reset to center when mouse leaves container
+        onMouseLeave={() => setActiveCardIndex(1)}
+        data-aos="zoom-in-up" data-aos-delay="0" // Reset to center when mouse leaves container
       >
         {gamesData.map((game, index) => {
           return (
@@ -362,11 +368,7 @@ export const MediaFrameSection = () => {
                       {game.description}
                     </p>
 
-                    <Button className="relative overflow-hidden bg-[url(/frame-9-4.svg)] bg-[100%_100%] bg-no-repeat border-0 hover:opacity-90 w-[214.15px] h-[53.32px]">
-                      <span className="[font-family:'Hitmarker_Condensed-Regular',Helvetica] font-normal text-[#031400] text-center tracking-[0] whitespace-nowrap text-[17.8px] leading-[16.0px]">
-                        GET NOTIFIED
-                      </span>
-                    </Button>
+                   <SolidButton2 text="GET NOTIFIED" />
                   </div>
                 </div>
               </div>

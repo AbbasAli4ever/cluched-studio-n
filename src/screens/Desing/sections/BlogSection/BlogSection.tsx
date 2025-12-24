@@ -57,7 +57,7 @@ export const BlogSection = ()  => {
         trigger: sectionRef.current,
         start: "top 80%",
         end: "top 30%",
-        toggleActions: "play none none none",
+        toggleActions: "restart none restart none",
       },
     });
 
@@ -128,16 +128,19 @@ export const BlogSection = ()  => {
                 />
               ))}
             </div>
-
+<div className="overflow-hidden">
             <h2 className="w-full text-[56px] bg-[linear-gradient(180deg,rgba(235,243,210,1)_0%,rgba(193,246,17,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-transparent leading-[72.8px] tracking-[0] text-center "  style={{
             fontFamily: "'Hitmarker Normal', sans-serif",
             fontWeight: 700,
-          }}>
+            
+          }}
+          data-aos="slide-down" data-aos-delay="0">
               Blogs
             </h2>
+            </div>
           </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto mt-[150px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto mt-[150px]" data-aos="zoom-in-up" data-aos-delay="0">
           {blogPosts.map((post, index) => (
             <Card
               key={index}

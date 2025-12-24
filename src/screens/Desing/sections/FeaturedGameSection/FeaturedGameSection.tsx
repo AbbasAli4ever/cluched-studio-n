@@ -36,7 +36,7 @@ export const FeaturedGameSection: React.FC = () => {
         trigger: sectionRef.current,
         start: "top 80%",
         end: "top 30%",
-        toggleActions: "play none none none",
+        toggleActions: "restart none restart none",
       },
     });
 
@@ -127,16 +127,19 @@ export const FeaturedGameSection: React.FC = () => {
         {/* Top fade effect */}
       </div>
 
-      <div className="w-[1040px] flex flex-col items-center gap-[50px] relative z-10">
-        <h2 className="w-full  bg-[linear-gradient(180deg,rgba(235,243,210,1)_0%,rgba(193,246,17,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-transparent text-[56px] text-center tracking-[0] leading-[72.8px]"
+      <div className="w-[1040px] flex flex-col items-center gap-[50px] relative z-10" >
+        <div className="overflow-hidden">
+        <h2  className="w-full  bg-[linear-gradient(180deg,rgba(235,243,210,1)_0%,rgba(193,246,17,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-transparent text-[56px] text-center tracking-[0] leading-[72.8px]"
          style={{
             fontFamily: "'Hitmarker Normal', sans-serif",
             fontWeight: 700,
-          }}>
+          }}
+          data-aos="slide-down" data-aos-delay="0">
           Featured Game
         </h2>
+        </div>
 
-        <div className="w-full relative h-[624px] border border-solid border-transparent [border-image:linear-gradient(0deg,rgba(255,255,255,0.3)_0%,rgba(153,153,153,0)_100%)_1]">
+        <div className="w-full relative h-[624px] overflow-hidden border border-solid border-transparent [border-image:linear-gradient(0deg,rgba(255,255,255,0.3)_0%,rgba(153,153,153,0)_100%)_1]" data-aos="zoom-in-up" data-aos-delay="0">
           <img
             className="absolute inset-0 w-full h-full object-cover"
             alt="Freepik i want my"
@@ -146,12 +149,14 @@ export const FeaturedGameSection: React.FC = () => {
           {/* Bottom content section */}
           <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between px-[69px] pb-[48px]">
             {/* Left side - Title and Description */}
-            <div className="flex flex-col gap-3 max-w-[600px]">
+            <div className="flex flex-col gap-3 max-w-[600px]" data-aos="fade-up" data-aos-delay="200">
               <h3 className="font-[Hitmarker_Normal-Bold] text-[34px] leading-[55.2px] text-white"
                style={{
             fontFamily: "'Hitmarker Normal', sans-serif",
             fontWeight: 700,
-          }}>
+          }}
+          
+          >
                 Multihop
               </h3>
               <p className="font-normal text-base w-[500px] leading-[26px] text-white">
@@ -160,10 +165,11 @@ export const FeaturedGameSection: React.FC = () => {
             </div>
 
             {/* Right side - Button */}
-            <div>
+            <div data-aos="fade-up" data-aos-delay="200">
               <SolidButton
                 text="PLAY NOW"
                 icon="/vector.svg"
+                href="https://play.google.com/store/apps/details?id=com.SwiftNine.ProjectDellingr"
               />
             </div>
           </div>
