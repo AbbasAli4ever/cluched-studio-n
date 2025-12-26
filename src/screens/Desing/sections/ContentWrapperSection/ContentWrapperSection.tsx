@@ -70,8 +70,8 @@ export const ContentWrapperSection = () => {
             delay: index * 0.1,
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: "top 80%",
-              end: "top 20%",
+              start: "top 70%",
+              end: "bottom 30%",
               toggleActions: "play none none reverse",
             },
           }

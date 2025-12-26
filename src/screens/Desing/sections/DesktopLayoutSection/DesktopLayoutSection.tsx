@@ -182,7 +182,7 @@ export const DesktopLayoutSection = () => {
           ))}
         </nav>
 
-        <div ref={buttonsRef} className="inline-flex items-start gap-5 absolute top-[499px] left-[940px]">
+        <div ref={buttonsRef} className="inline-flex items-start gap-5 absolute top-[499px] right-[151px]">
           {downloadButtons.map((button, index) => (
             <Link key={index} href={button.href} target="_blank" rel="noopener noreferrer">
               <Button

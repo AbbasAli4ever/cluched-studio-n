@@ -22,17 +22,14 @@ export const Desing = (): JSX.Element => {
 
       <FeaturedGameSection />
 
-      <div className="w-full h-[142px] bg-[linear-gradient(180deg,rgba(1,1,1,1)_0%,rgba(1,1,1,1)_52%,rgba(13,13,13,1)_100%)]" />
 
       <MediaFrameSection />
 
       <WireframeDisplaySection />
 
-      <div className="w-full h-[221px] bg-[linear-gradient(180deg,rgba(1,1,1,1)_0%,rgba(1,1,1,1)_52%,rgba(12,12,12,1)_100%)]" />
 
       <DesktopFeaturesSection />
 
-      <div className="w-full h-[214px] bg-[linear-gradient(180deg,rgba(2,2,2,1)_0%,rgba(1,1,1,1)_52%,rgba(12,12,12,1)_100%)]" />
 
       <AssetShowcaseSection />
 

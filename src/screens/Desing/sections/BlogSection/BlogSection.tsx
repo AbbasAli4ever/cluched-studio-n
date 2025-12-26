@@ -102,7 +102,7 @@ export const BlogSection = ()  => {
   return (
     <section ref={sectionRef} className="relative w-full pt-24 pb-48 bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)]">
       <div className=" mx-auto px-4">
-         <div className="relative w-full max-w-[1440px]">
+         <div className="relative w-full max-w-[1440px] mx-auto">
             {/* Left strips */}
             <div className="absolute left-0 top-1/2 -translate-y-1/2 flex gap-7 items-center h-[70px] overflow-visible pointer-events-none">
               {[...Array(11)].map((_, index) => (

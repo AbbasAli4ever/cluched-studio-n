@@ -36,7 +36,8 @@ export const AssetShowcaseSection = () => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 80%",
+          start: "top 60%",
+          end: "bottom 20%",
           toggleActions: "play none none reverse",
         },
       });
@@ -84,14 +85,14 @@ export const AssetShowcaseSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-black overflow-hidden"
+      className="relative w-full h-screen bg-black overflow-hidden"
     >
       <div
         ref={gradientRef}
-        className="pointer-events-none absolute inset-0 opacity-0 bg-[linear-gradient(243deg,rgba(226,221,197,1)_0%,rgba(207,255,183,1)_100%)]"
+        className="pointer-events-none absolute h-full inset-0 opacity-0 bg-[linear-gradient(243deg,rgba(226,221,197,1)_0%,rgba(207,255,183,1)_100%)]"
       />
 
-      <div className="relative z-10 w-full flex justify-center items-center min-h-[720px]">
+      <div className="relative z-10 w-full flex justify-center items-center min-h-[720px] h-full">
         {/* Sun effect - placed first so it renders behind mountains */}
         <div
           ref={sunRef}

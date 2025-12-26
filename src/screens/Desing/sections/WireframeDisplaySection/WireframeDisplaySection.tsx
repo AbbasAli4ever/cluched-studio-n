@@ -66,7 +66,7 @@ export const WireframeDisplaySection = () => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top -10%",
+          start: "center center+=50",
           end: "+=3000", // Creates a longer scroll distance for the animations
           scrub: 1,
           pin: true, // Pin the section while scrolling

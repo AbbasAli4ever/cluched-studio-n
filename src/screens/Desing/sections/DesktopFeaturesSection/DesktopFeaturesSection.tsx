@@ -110,7 +110,7 @@ export const DesktopFeaturesSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)] py-[100px]"
+      className="relative w-full h-[800px] bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)] py-[100px]"
     >
       <div className="relative max-w-[1440px] mx-auto px-4">
     

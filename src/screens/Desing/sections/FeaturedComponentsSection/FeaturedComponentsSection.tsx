@@ -31,7 +31,7 @@ export const FeaturedComponentsSection = () => {
       return () => clearInterval(interval);
     }, []);
   return (
-    <section className="relative w-full min-h-[873px] overflow-hidden bg-[url('/component-5.png')] bg-cover bg-center bg-no-repeat before:absolute before:inset-0 before:bg-[linear-gradient(180deg,rgba(0,0,0,0)_5%,rgba(0,0,0,0.81)_59%,rgba(0,0,0,0.95)_85%)] before:pointer-events-none">
+    <section className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[url('/component-5.png')] bg-cover bg-center bg-no-repeat before:absolute before:inset-0 before:bg-[linear-gradient(180deg,rgba(0,0,0,0)_5%,rgba(0,0,0,0.81)_59%,rgba(0,0,0,0.95)_85%)] before:pointer-events-none">
       {/* Our Mission Text - Vertical on Left */}
     
 
