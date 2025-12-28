@@ -217,6 +217,9 @@ export const WireframeDisplaySection = () => {
         }
         // Last slide stays visible, no fade out needed
       });
+
+      // Add a hold period at the end to show the last slide fully before unpinning
+      tl.to({}, { duration: 0.3, ease: "none" });
     }, sectionRef);
 
     return () => {
@@ -227,16 +230,16 @@ export const WireframeDisplaySection = () => {
   return (
     <section className="relative w-full bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)] overflow-hidden">
       <div ref={sectionRef} className="relative">
-        <div className="container mx-auto px-[200px] py-[200px]">
-          <div className="flex flex-col gap-3 mb-[31px]">
+        <div className="container mx-auto px-4 py-12 sm:px-6 sm:py-16 md:px-12 md:py-24 lg:px-24 lg:py-32 xl:px-[200px] xl:py-[200px]">
+          <div className="flex flex-col gap-2 sm:gap-3 mb-6 sm:mb-8 xl:mb-[31px]">
             <div className="overflow-hidden" data-aos="slide-down" data-aos-delay="0">
-            <div className="[font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-[#9e9e9e] text-xl tracking-[0] leading-[36.6px]">
+            <div className="[font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-[#9e9e9e] text-sm sm:text-base md:text-lg xl:text-xl tracking-[0] leading-tight sm:leading-normal xl:leading-[36.6px]">
               BUILT FOR PLAYERS
             </div>
             </div>
 <div className="overflow-hidden">
             <h2
-              className="[font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-white text-[56px] tracking-[0] leading-[61.6px] max-w-[510px]"
+              className="[font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-[56px] tracking-[0] leading-tight xl:leading-[61.6px] max-w-full xl:max-w-[510px]"
               style={{
                 fontFamily: "'Hitmarker Normal', sans-serif",
                 fontWeight: 700,
@@ -248,18 +251,18 @@ export const WireframeDisplaySection = () => {
             </div>
           </div>
 
-          <div className="flex gap-[223px] items-start">
+          <div className="flex flex-col lg:flex-row gap-8 md:gap-12 lg:gap-16 xl:gap-[223px] items-start">
             {/* Image Container */}
-            <div className="flex-shrink-0 relative w-[312px] h-[403px] overflow-visible">
+            <div className="flex-shrink-0 relative w-full max-w-[280px] h-[360px] sm:w-[280px] sm:h-[360px] md:w-[300px] md:h-[387px] xl:w-[312px] xl:h-[403px] overflow-visible mx-auto lg:mx-0">
               {features.map((feature, index) => (
                 <div
                   key={index}
                   ref={(el) => (imageRefs.current[index] = el)}
-                  className="absolute top-0 left-0 origin-center"
+                  className="absolute top-0 left-0 origin-center w-full h-full"
                 >
                   <StyledCard
-                    width="312px"
-                    height="403px"
+                    width="100%"
+                    height="100%"
                     image={feature.image}
                   />
                 </div>
@@ -267,20 +270,20 @@ export const WireframeDisplaySection = () => {
             </div>
 
             {/* Text Container */}
-            <div className="flex-1 max-w-[505px] relative h-[300px]">
+            <div className="flex-1 w-full max-w-full lg:max-w-[505px] relative min-h-[200px] sm:min-h-[250px] md:min-h-[280px] xl:h-[300px]">
               {features.map((feature, index) => (
                 <div
                   key={index}
                   ref={(el) => (contentRefs.current[index] = el)}
-                  className="absolute top-0 left-0 w-full flex items-start gap-[9px]"
+                  className="absolute top-0 left-0 w-full flex items-start gap-2 sm:gap-[9px]"
                 >
-                  <div className="relative mt-1 w-5 h-5 bg-[#1d1d1d] rounded-[10px] flex-shrink-0">
-                    <div className="absolute top-1 left-1 w-3 h-3 bg-app-primary rounded-md" />
+                  <div className="relative mt-0.5 sm:mt-1 w-4 h-4 sm:w-5 sm:h-5 bg-[#1d1d1d] rounded-[10px] flex-shrink-0">
+                    <div className="absolute top-0.5 left-0.5 sm:top-1 sm:left-1 w-3 h-3 bg-app-primary rounded-md" />
                   </div>
 
-                  <div className="flex flex-col gap-4 flex-1 w-[500px]">
+                  <div className="flex flex-col gap-2 sm:gap-3 md:gap-4 flex-1">
                     <h3
-                      className="[font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-white text-[32px] tracking-[0] leading-[35.2px]"
+                      className="[font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-white text-xl sm:text-2xl md:text-[28px] xl:text-[32px] tracking-[0] leading-tight xl:leading-[35.2px]"
                       style={{
                         fontFamily: "'Hitmarker Normal', sans-serif",
                         fontWeight: 700,
@@ -289,7 +292,7 @@ export const WireframeDisplaySection = () => {
                       {feature.title}
                     </h3>
 
-                    <p className="[font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-[#ffffff] text-xl tracking-[0] leading-8">
+                    <p className="[font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-[#ffffff] text-sm sm:text-base md:text-lg xl:text-xl tracking-[0] leading-6 sm:leading-7 xl:leading-8">
                       {feature.description}
                     </p>
                   </div>
@@ -299,8 +302,8 @@ export const WireframeDisplaySection = () => {
           </div>
 
           {/* Progress Bar */}
-          <div className="mt-[34px]">
-            <div className="w-[1040px] h-[5px] bg-[#1d1d1d] rounded-full overflow-hidden">
+          <div className="mt-6 sm:mt-8 md:mt-10 xl:mt-[34px]">
+            <div className="w-full max-w-full xl:max-w-[1040px] h-1 sm:h-[5px] bg-[#1d1d1d] rounded-full overflow-hidden">
               <div
                 ref={progressBarRef}
                 className="h-full bg-app-primary rounded-full"

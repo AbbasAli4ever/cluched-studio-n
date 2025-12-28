@@ -49,22 +49,41 @@ export const StyledCard: React.FC<StyledCardProps> = ({
 
         {/* Decorative vertical vector line on the right - follows the diagonal cut */}
         <div
-          className={`absolute -top-[3px] -right-[10px] w-[102px] h-[${height}] pointer-events-none z-10 `}
+          className="absolute -top-[3px] -right-[10px] w-[102px] pointer-events-none z-10"
+          style={{ height }}
         >
+          {/* Mobile version - longer diagonal */}
           <svg
-            className="absolute top-0 right-0 w-full h-full"
+            className="absolute top-1 -right-1 sm:right-0 w-full h-full xl:hidden"
             viewBox="0 0 105 408"
             preserveAspectRatio="xMidYMid meet"
           >
             <defs>
-              <linearGradient id="vectorGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+              <linearGradient id="vectorGradientMobile" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#EBF3D2" />
+                <stop offset="100%" stopColor="#C1F611" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M -8 0 L -7 0.5 L 100 110 L 100 558 L 99 558 L 99 110.5 L -8 1 Z"
+              fill="url(#vectorGradientMobile)"
+            />
+          </svg>
+          {/* Desktop version - original diagonal */}
+          <svg
+            className="absolute top-0 right-0 w-full h-full hidden xl:block"
+            viewBox="0 0 105 408"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            <defs>
+              <linearGradient id="vectorGradientDesktop" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stopColor="#EBF3D2" />
                 <stop offset="100%" stopColor="#C1F611" />
               </linearGradient>
             </defs>
             <path
               d="M 0 0 L 1 0.5 L 100 100 L 100 558 L 99 558 L 99 100.5 L 0 1 Z"
-              fill="url(#vectorGradient)"
+              fill="url(#vectorGradientDesktop)"
             />
           </svg>
         </div>

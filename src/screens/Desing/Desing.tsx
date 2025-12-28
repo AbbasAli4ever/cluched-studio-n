@@ -16,7 +16,7 @@ import { DesktopLayoutSection } from "./sections/DesktopLayoutSection/DesktopLay
 export const Desing = (): JSX.Element => {
   return (
     <div className="bg-neutral-900 w-screen min-h-screen flex flex-col">
-      <HeroBannerSection />
+       <HeroBannerSection />
 
       <FeaturedComponentsSection />
 
@@ -31,18 +31,15 @@ export const Desing = (): JSX.Element => {
       <DesktopFeaturesSection />
 
 
-      <AssetShowcaseSection />
+     <AssetShowcaseSection />
 
 
 
-      <WireframeContainerSection />
+       <WireframeContainerSection />
 
-      <BlogSection />
+      <BlogSection /> 
 
-      <ContentWrapperSection />
-
-    
-      <DesktopLayoutSection />
+      
     </div>
   );
 };

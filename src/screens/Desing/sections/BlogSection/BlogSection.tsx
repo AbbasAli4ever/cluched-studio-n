@@ -5,22 +5,26 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronRightIcon } from "lucide-react";
 import React, { useEffect, useRef } from "react";
 import { Card, CardContent } from "../../../../components/ui/card";
+import Link from "next/link";
 
 const blogPosts = [
   {
-    image: "/group-62.png",
+    slug: "casual-games-stress-relievers",
+    image: "/Rectangle39.png",
     title: "Why Casual Games Are the Best Stress Relievers",
     description:
       "Life is loud. The notifications never stop; the days fly by, and it seems nearly impossible to find the time to truly unplug.",
   },
   {
-    image: "/group-62-1.png",
-    title: "Why Casual Games Are the Best Stress Relievers",
+    slug: "mobile-gaming-revolution",
+    image: "/Rectangle39.png",
+    title: "The Gaming Revolution: More Than Just a Trend",
     description:
-      "Life is loud. The notifications never stop; the days fly by, and it seems nearly impossible to find the time to truly unplug.",
+      "Mobile gaming has evolved from simple time-killers to sophisticated entertainment experiences that rival traditional platforms.",
   },
   {
-    image: "/group-62-2.png",
+    slug: "cross-platform-gaming-future",
+    image: "/Rectangle39.png",
     title: "Why cross-platform gaming is the future",
     description:
       "The world of gaming is changing rapidly, and the trend is clear: gamers want freedom",
@@ -100,11 +104,11 @@ export const BlogSection = ()  => {
     };
   }, []);
   return (
-    <section ref={sectionRef} className="relative w-full pt-24 pb-48 bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)]">
+    <section ref={sectionRef} className="relative w-full pt-12 sm:pt-16 md:pt-20 xl:pt-24 pb-24 sm:pb-32 md:pb-40 xl:pb-48 bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)]">
       <div className=" mx-auto px-4">
          <div className="relative w-full max-w-[1440px] mx-auto">
-            {/* Left strips */}
-            <div className="absolute left-0 top-1/2 -translate-y-1/2 flex gap-7 items-center h-[70px] overflow-visible pointer-events-none">
+            {/* Left strips - Hidden on mobile, visible on larger screens */}
+            <div className="hidden xl:flex absolute left-0 top-1/2 -translate-y-1/2 gap-7 items-center h-[70px] overflow-visible pointer-events-none">
               {[...Array(11)].map((_, index) => (
                 <div
                   key={`left-${index}`}
@@ -116,8 +120,8 @@ export const BlogSection = ()  => {
               ))}
             </div>
 
-            {/* Right strips */}
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 flex gap-7 items-center h-[70px] overflow-visible pointer-events-none">
+            {/* Right strips - Hidden on mobile, visible on larger screens */}
+            <div className="hidden xl:flex absolute right-0 top-1/2 -translate-y-1/2 gap-7 items-center h-[70px] overflow-visible pointer-events-none">
               {[...Array(11)].map((_, index) => (
                 <div
                   key={`right-${index}`}
@@ -129,10 +133,10 @@ export const BlogSection = ()  => {
               ))}
             </div>
 <div className="overflow-hidden">
-            <h2 className="w-full text-[56px] bg-[linear-gradient(180deg,rgba(235,243,210,1)_0%,rgba(193,246,17,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-transparent leading-[72.8px] tracking-[0] text-center "  style={{
+            <h2 className="w-full text-[32px] sm:text-[40px] md:text-[48px] xl:text-[56px] bg-[linear-gradient(180deg,rgba(235,243,210,1)_0%,rgba(193,246,17,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-transparent leading-[1.3] xl:leading-[72.8px] tracking-[0] text-center "  style={{
             fontFamily: "'Hitmarker Normal', sans-serif",
             fontWeight: 700,
-            
+
           }}
           data-aos="slide-down" data-aos-delay="0">
               Blogs
@@ -140,7 +144,7 @@ export const BlogSection = ()  => {
             </div>
           </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto mt-[150px]" data-aos="zoom-in-up" data-aos-delay="0">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-5xl mx-auto mt-12 sm:mt-20 md:mt-28 xl:mt-[150px]" data-aos="zoom-in-up" data-aos-delay="0">
           {blogPosts.map((post, index) => (
             <Card
               key={index}
@@ -148,8 +152,8 @@ export const BlogSection = ()  => {
             >
               <CardContent className="p-0 flex flex-col gap-5">
                  <Card
-                      className={`relative overflow-visible bg-transparent border-0 transition-transform duration-500 ease-in-out group-hover:-translate-y-16`}
-                      style={{ width: "329px", height: "295px" }}
+                      className={`relative overflow-visible bg-transparent border-0 transition-transform duration-500 ease-in-out md:group-hover:-translate-y-16 w-full max-w-[329px] mx-auto`}
+                      style={{ height: "295px" }}
                     >
                       <CardContent className="p-0 relative w-full h-full">
                         {/* Gradient border container with clipped corner */}
@@ -176,7 +180,7 @@ export const BlogSection = ()  => {
                             )}
                           </div>
                         </div>
-                
+
                         {/* Decorative vertical vector line on the right - follows the diagonal cut */}
                         <div
                           className={`absolute -top-[3px] -right-[10px] w-[130px] h-[298px] pointer-events-none z-10 `}
@@ -187,49 +191,50 @@ export const BlogSection = ()  => {
                             preserveAspectRatio="xMidYMid meet"
                           >
                             <defs>
-                              <linearGradient id="vectorGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                              <linearGradient id={`vectorGradient-${index}`} x1="0%" y1="0%" x2="0%" y2="100%">
                                 <stop offset="0%" stopColor="#EBF3D2" />
                                 <stop offset="100%" stopColor="#C1F611" />
                               </linearGradient>
                             </defs>
                             <path
                               d="M 0 0 L 3 0.5 L 100 100 L 100 558 L 97 558 L 97 100.5 L 0 3 Z"
-                              fill="url(#vectorGradient)"
+                              fill={`url(#vectorGradient-${index})`}
                             />
                           </svg>
                         </div>
-                
+
                         {/* Gradient Background - Separate layer */}
-                      
-                
+
+
                         {/* Content Container - Above gradient */}
-                 
-                 
+
+
                       </CardContent>
                     </Card>
 
                 <div className="flex flex-col gap-0 relative">
-                  <h3 className="[font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-[#ffffff] text-xl tracking-[0] leading-[26px] transition-transform duration-500 ease-in-out group-hover:-translate-y-16" style={{
+                  <h3 className="[font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-[#ffffff] text-lg sm:text-xl tracking-[0] leading-[1.3] sm:leading-[26px] transition-transform duration-500 ease-in-out md:group-hover:-translate-y-16" style={{
             fontFamily: "'Hitmarker Normal', sans-serif",
             fontWeight: 700,
           }}>
                     {post.title}
                   </h3>
 
-                  <div className="flex flex-col gap-6 absolute top-[34px] left-0 right-0 opacity-0 transform translate-y-16 transition-all duration-500 ease-in-out group-hover:opacity-100 group-hover:-translate-y-10">
-                    <p className="[font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-[#ffffff] text-base tracking-[-0.16px] leading-[25.6px]">
+                  {/* Mobile: Always visible, Desktop: Show on hover */}
+                  <div className="flex flex-col gap-4 sm:gap-6 mt-4 opacity-100 translate-y-0 md:absolute md:top-[34px] md:left-0 md:right-0 md:opacity-0 md:transform md:translate-y-16 md:transition-all md:duration-500 md:ease-in-out md:group-hover:opacity-100 md:group-hover:-translate-y-10">
+                    <p className="[font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-[#ffffff] text-sm sm:text-base tracking-[-0.16px] leading-[1.6] sm:leading-[25.6px]">
                       {post.description}
                     </p>
 
-                    <a
-                      href="#"
+                    <Link
+                      href={`/blogs/${post.slug}`}
                       className="inline-flex items-center gap-1 w-fit"
                     >
-                      <span className="[font-family:'Hitmarker_Condensed-Regular',Helvetica] font-normal text-white text-xl text-center tracking-[0] leading-[18px] underline whitespace-nowrap">
+                      <span className="[font-family:'Hitmarker_Condensed-Regular',Helvetica] font-normal text-white text-lg sm:text-xl text-center tracking-[0] leading-[18px] underline whitespace-nowrap">
                         LEARN MORE
                       </span>
-                      <ChevronRightIcon className="w-5 h-5 text-white transition-transform group-hover:translate-x-1" />
-                    </a>
+                      <ChevronRightIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white transition-transform group-hover:translate-x-1" />
+                    </Link>
                   </div>
                 </div>
               </CardContent>

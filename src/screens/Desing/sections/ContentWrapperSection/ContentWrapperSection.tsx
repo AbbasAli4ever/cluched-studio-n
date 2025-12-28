@@ -85,21 +85,22 @@ export const ContentWrapperSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-[824px] overflow-hidden bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)]"
+      className="relative w-full h-[600px] sm:h-[700px] md:h-[750px] lg:h-[800px] xl:h-[824px] overflow-hidden bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)]"
     >
-      <div className="absolute -right-[300px] -top-[100px] h-full flex gap-6 px-12">
+      {/* Background Image Columns - Lower opacity on mobile */}
+      <div className="flex absolute -right-[150px] sm:-right-[180px] md:-right-[200px] lg:-right-[250px] xl:-right-[300px] -top-[60px] sm:-top-[70px] md:-top-[80px] lg:-top-[90px] xl:-top-[100px] h-full gap-2 sm:gap-3 md:gap-4 lg:gap-5 xl:gap-6 px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 opacity-20 md:opacity-100">
         {imageColumns.map((column, columnIndex) => {
           const ref = columnIndex === 0 ? column1Ref : columnIndex === 1 ? column2Ref : column3Ref;
           return (
             <div
               key={`column-${columnIndex}`}
               ref={ref}
-              className={`flex flex-col items-start gap-4 rotate-12 will-change-transform`}
+              className={`flex flex-col items-start gap-2 sm:gap-3 md:gap-4 rotate-12 will-change-transform`}
             >
               {column.images.map((image, imageIndex) => (
                 <img
                   key={`image-${columnIndex}-${imageIndex}`}
-                  className="w-[300px] h-[400px] object-cover rounded-lg"
+                  className="w-[140px] h-[200px] sm:w-[180px] sm:h-[240px] md:w-[220px] md:h-[300px] lg:w-[260px] lg:h-[350px] xl:w-[300px] xl:h-[400px] object-cover rounded-lg"
                   style={{ opacity: 0.5 }}
                   alt={image.alt}
                   src={image.src}
@@ -110,23 +111,24 @@ export const ContentWrapperSection = () => {
         })}
       </div>
 
-      <div className="w-[392px] absolute top-[250px] left-[200px] flex flex-col gap-4 overflow-hidden" >
-        
-        <h2 className="w-full text-[56px] text-[#ffffff] font-bold leading-[62.8px] tracking-[0] text-start "  style={{
+      {/* Content Section - Responsive positioning and sizing */}
+      <div className="w-full max-w-[392px] absolute top-[80px] left-4 right-4 mx-auto sm:mx-0 sm:top-[120px] sm:left-8 md:top-[180px] md:left-12 lg:top-[220px] lg:left-24 xl:top-[250px] xl:left-[200px] flex flex-col gap-3 sm:gap-4 overflow-hidden px-4 sm:px-0" >
+
+        <h2 className="w-full text-[32px] sm:text-[40px] md:text-[48px] lg:text-[52px] xl:text-[56px] text-[#ffffff] font-bold leading-tight sm:leading-[44px] md:leading-[52px] lg:leading-[58px] xl:leading-[62.8px] tracking-[0] text-start"  style={{
             fontFamily: "'Hitmarker Normal', sans-serif",
             fontWeight: 700,
           }}
           data-aos="slide-down" data-aos-delay="0">
               Your Next<br/>
-            
-        
+
+
          <span className="text-[#d4f469]">
               Adventure <br/>
             </span>
             Starts Here
             </h2>
            <div className="overflow-hidden">
-        <h5 data-aos="slide-up" data-aos-delay="0" className="w-[392px] bg-[linear-gradient(180deg,rgba(255,255,255,1)_0%,rgba(153,153,153,1)_100%)] h-16 [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-transparent text-xl tracking-[0] leading-8">
+        <h5 data-aos="slide-up" data-aos-delay="0" className="w-full max-w-[392px] bg-[linear-gradient(180deg,rgba(255,255,255,1)_0%,rgba(153,153,153,1)_100%)] min-h-12 sm:min-h-14 md:h-16 [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-transparent text-base sm:text-lg md:text-xl tracking-[0] leading-6 sm:leading-7 md:leading-8">
           Thousands of worlds. Endless challenges. One place to play them all.
         </h5>
         </div>
@@ -135,7 +137,7 @@ export const ContentWrapperSection = () => {
       </div>
       </div>
 
-      
+
     </section>
   );
 };

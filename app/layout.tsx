@@ -3,6 +3,8 @@ import "./globals.css";
 import "aos/dist/aos.css";
 import { Header } from "@/screens/Desing/sections/Header/Header";
 import AOSInit from "@/components/AOSInit";
+import { ContentWrapperSection } from "@/screens/Desing/sections/ContentWrapperSection/ContentWrapperSection";
+import { DesktopLayoutSection } from "@/screens/Desing/sections/DesktopLayoutSection/DesktopLayoutSection";
 
 export const metadata: Metadata = {
   title: "Clutched Studia",
@@ -30,6 +32,8 @@ export default function RootLayout({
         <AOSInit />
         <Header />
         {children}
+         <ContentWrapperSection />
+      <DesktopLayoutSection />
       </body>
     </html>
   );

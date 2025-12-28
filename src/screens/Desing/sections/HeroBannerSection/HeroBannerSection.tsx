@@ -37,17 +37,17 @@ export const HeroBannerSection = () => {
 
   return (
     <section
-      className="relative w-full min-h-[100vh] bg-cover bg-center flex flex-col items-center justify-center text-center px-4 sm:px-6 md:px-12"
+      className="relative w-full min-h-[100vh] bg-cover bg-center flex flex-col items-center justify-center text-center px-4 sm:px-6 md:px-8 lg:px-12"
       style={{ backgroundImage: "url('/hero.png')" }}
     >
       {/* Headings */}
-      <div className="mb-6 mt-8">
+      <div className="mb-4 sm:mb-5 md:mb-6 mt-4 sm:mt-6 md:mt-8">
         <div className="overflow-hidden">
           <div data-aos="slide-down"
             data-aos-delay="0">
           <h2
-          
-            className="text-white text-[75px] text-center leading-[100%] small-caps"
+
+            className="text-white text-[32px] sm:text-[45px] md:text-[55px] lg:text-[65px] xl:text-[75px] text-center leading-[100%] small-caps"
             style={{
               fontFamily: "'Hitmarker Normal', sans-serif",
               fontWeight: 700,
@@ -55,10 +55,10 @@ export const HeroBannerSection = () => {
           >
             One Studio
           </h2>
-        
+
           <h2
-           
-            className="text-[#B6F500] text-[75px] text-center leading-[100%]  small-caps"
+
+            className="text-[#B6F500] text-[32px] sm:text-[45px] md:text-[55px] lg:text-[65px] xl:text-[75px] text-center leading-[100%] small-caps"
             style={{
               fontFamily: "'Hitmarker Normal', sans-serif",
               fontWeight: 700,
@@ -68,9 +68,9 @@ export const HeroBannerSection = () => {
           </h2>
           </div>
         </div>
-        <div className="overflow-hidden mt-2">
+        <div className="overflow-hidden mt-1 sm:mt-1.5 md:mt-2">
           <h3
-            className="text-white text-lg sm:text-xl md:text-2xl lg:text-3xl tracking-wide text-center"
+            className="text-white text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl tracking-wide text-center"
             style={{
               fontFamily: "'Hitmarker Normal', sans-serif",
               fontWeight: 400,
@@ -84,8 +84,8 @@ export const HeroBannerSection = () => {
       </div>
 
       {/* Hero paragraph */}
-      <div className="overflow-hidden max-w-[600px] mb-8">
-        <p className="font-normal text-white text-sm sm:text-base md:text-lg lg:text-[16px] leading-6 sm:leading-7 md:leading-6"
+      <div className="overflow-hidden max-w-[90%] sm:max-w-[500px] md:max-w-[550px] lg:max-w-[600px] mb-6 sm:mb-7 md:mb-8 px-2 sm:px-0">
+        <p className="font-normal text-white text-xs sm:text-sm md:text-base lg:text-[16px] leading-5 sm:leading-6 md:leading-6"
           style={{
             fontFamily: "'Manrope', sans-serif",
           }}
@@ -99,7 +99,7 @@ export const HeroBannerSection = () => {
       </div>
 
       {/* Buttons */}
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-16" data-aos="fade-up"
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 md:gap-6 mb-12 sm:mb-14 md:mb-16 w-full px-4 sm:px-0" data-aos="fade-up"
             data-aos-delay="0">
         {/* START PLAYING */}
         <SolidButton icon="/vector.svg" text="START PLAYING" href="https://play.google.com/store/apps/details?id=com.SwiftNine.ProjectDellingr"/>
@@ -145,7 +145,7 @@ export const HeroBannerSection = () => {
         alt="Group"
         width={41}
         height={42}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 "
+        className="absolute bottom-6 sm:bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 w-[28px] h-[28px] sm:w-[35px] sm:h-[35px] md:w-[41px] md:h-[42px]"
       />
     </section>
   );

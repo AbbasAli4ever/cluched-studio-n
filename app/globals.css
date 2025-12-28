@@ -243,4 +243,10 @@
     padding: 0;
     width: 100%;
   }
+
+  /* Fix GSAP ScrollTrigger pin-spacer overflow issues */
+  .pin-spacer {
+    overflow: visible !important;
+    height: auto !important;
+  }
 }

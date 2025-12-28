@@ -46,6 +46,19 @@ export const MediaFrameSection = () => {
   const gradientRefs = useRef<(HTMLDivElement | null)[]>([]);
   const imageRefs = useRef<(HTMLImageElement | null)[]>([]);
   const [activeCardIndex, setActiveCardIndex] = useState<number>(1); // Default to center card
+  const [isMobile, setIsMobile] = useState<boolean>(false);
+
+  // Detect screen size changes
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 1280); // xl breakpoint is 1280px
+    };
+
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   useEffect(() => {
     if (!sectionRef.current) return;
@@ -102,6 +115,33 @@ export const MediaFrameSection = () => {
 
   // Animate cards and content when active card changes
   useEffect(() => {
+    // Skip animations on mobile - all cards should be active
+    if (isMobile) {
+      // Set all elements to active state on mobile
+      cardRefs.current.forEach((card) => {
+        if (card) gsap.set(card, { scale: 1 });
+      });
+
+      imageRefs.current.forEach((image) => {
+        if (image) gsap.set(image, { opacity: 1 });
+      });
+
+      contentRefs.current.forEach((content) => {
+        if (content) gsap.set(content, { y: 0, opacity: 1 });
+      });
+
+      gradientRefs.current.forEach((gradient) => {
+        if (gradient) gsap.set(gradient, { opacity: 1, y: 0 });
+      });
+
+      titleRefs.current.forEach((title) => {
+        if (title) gsap.set(title, { y: 0, opacity: 1 });
+      });
+
+      return;
+    }
+
+    // Desktop animations
     cardRefs.current.forEach((card, index) => {
       if (card) {
         const isActive = index === activeCardIndex;
@@ -203,69 +243,69 @@ export const MediaFrameSection = () => {
         }
       }
     });
-  }, [activeCardIndex]);
+  }, [activeCardIndex, isMobile]);
   return (
-    <section ref={sectionRef} className="relative w-full bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)] py-[200px]">
-     <div className="absolute w-full top-0 left-0 h-[138px] overflow-hidden pointer-events-none">
+    <section id="games" ref={sectionRef} className="relative w-full bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)] py-12 sm:py-16 md:py-24 lg:py-32 xl:py-[200px]">
+     <div className="absolute w-full top-0 left-0 h-[80px] sm:h-[100px] xl:h-[138px] overflow-hidden pointer-events-none">
         {/* Vignette effect - darker on sides */}
 
         {/* Diagonal stripes container */}
-        <div className="absolute inset-0 flex gap-16 items-center justify-center">
+        <div className="absolute inset-0 flex gap-4 sm:gap-12 xl:gap-16 items-center justify-center">
           <div
             ref={(el) => (stripsRef.current[0] = el)}
-            className="w-[55px] h-full bg-[rgba(147,243,19,0.1)] skew-x-[25deg]"
+            className="w-[25px] sm:w-[45px] xl:w-[55px] h-full bg-[rgba(147,243,19,0.1)] skew-x-[25deg]"
           />
           <div
             ref={(el) => (stripsRef.current[1] = el)}
-            className="w-[55px] h-full bg-[rgba(147,243,19,0.1)] skew-x-[25deg]"
+            className="w-[25px] sm:w-[45px] xl:w-[55px] h-full bg-[rgba(147,243,19,0.1)] skew-x-[25deg]"
           />
           <div
             ref={(el) => (stripsRef.current[2] = el)}
-            className="w-[55px] h-full bg-[rgba(147,243,19,0.1)] skew-x-[25deg]"
+            className="w-[25px] sm:w-[45px] xl:w-[55px] h-full bg-[rgba(147,243,19,0.1)] skew-x-[25deg]"
           />
           <div
             ref={(el) => (stripsRef.current[3] = el)}
-            className="w-[55px] h-full bg-[rgba(147,243,19,0.1)] skew-x-[25deg]"
+            className="w-[25px] sm:w-[45px] xl:w-[55px] h-full bg-[rgba(147,243,19,0.1)] skew-x-[25deg]"
           />
           <div
             ref={(el) => (stripsRef.current[4] = el)}
-            className="w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
+            className="w-[25px] sm:w-[45px] xl:w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
           />
           <div
             ref={(el) => (stripsRef.current[5] = el)}
-            className="w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
+            className="w-[25px] sm:w-[45px] xl:w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
           />
           <div
             ref={(el) => (stripsRef.current[6] = el)}
-            className="w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
+            className="w-[25px] sm:w-[45px] xl:w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
           />
           <div
             ref={(el) => (stripsRef.current[7] = el)}
-            className="w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
+            className="w-[25px] sm:w-[45px] xl:w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
           />
           <div
             ref={(el) => (stripsRef.current[8] = el)}
-            className="w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
+            className="w-[25px] sm:w-[45px] xl:w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
           />
           <div
             ref={(el) => (stripsRef.current[9] = el)}
-            className="w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
+            className="w-[25px] sm:w-[45px] xl:w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
           />
           <div
             ref={(el) => (stripsRef.current[10] = el)}
-            className="w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
+            className="w-[25px] sm:w-[45px] xl:w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
           />
           <div
             ref={(el) => (stripsRef.current[11] = el)}
-            className="w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
+            className="w-[25px] sm:w-[45px] xl:w-[55px] h-full bg-[rgba(147,243,19,0.03)] skew-x-[25deg]"
           />
         </div>
 
         {/* Top fade effect */}
       </div>
 
-      <div className="flex justify-center mb-[92px] overflow-hidden">
-        <h2 className="bg-[linear-gradient(180deg,rgba(235,243,210,1)_0%,rgba(193,246,17,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-transparent text-[56px] leading-[72.8px] whitespace-nowrap text-center tracking-[0]"
+      <div className="flex justify-center mb-8 sm:mb-12 md:mb-16 lg:mb-20 xl:mb-[92px] overflow-hidden px-4">
+        <h2 className="bg-[linear-gradient(180deg,rgba(235,243,210,1)_0%,rgba(193,246,17,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-transparent text-3xl sm:text-4xl md:text-5xl xl:text-[56px] leading-tight xl:leading-[72.8px] whitespace-nowrap text-center tracking-[0]"
          style={{
             fontFamily: "'Hitmarker Normal', sans-serif",
             fontWeight: 700,
@@ -275,17 +315,17 @@ export const MediaFrameSection = () => {
       </div>
 
       <div
-        className="flex justify-center items-end"
-        onMouseLeave={() => setActiveCardIndex(1)}
-        data-aos="zoom-in-up" data-aos-delay="0" // Reset to center when mouse leaves container
+        className="flex flex-col xl:flex-row justify-center items-center xl:items-end gap-6 xl:gap-0 px-4 xl:px-0"
+        onMouseLeave={() => !isMobile && setActiveCardIndex(1)}
+        data-aos="zoom-in-up" data-aos-delay="0"
       >
         {gamesData.map((game, index) => {
           return (
             <div
               key={game.id}
               ref={(el) => (cardRefs.current[index] = el)}
-              className="relative overflow-visible bg-transparent border-0 w-[427.42px] h-[558.04px] cursor-pointer"
-              onMouseEnter={() => setActiveCardIndex(index)}
+              className="relative overflow-visible bg-transparent border-0 w-full max-w-[380px] sm:max-w-[400px] md:max-w-[420px] xl:max-w-none xl:w-[427.42px] h-[480px] sm:h-[520px] xl:h-[558.04px] cursor-pointer"
+              onMouseEnter={() => !isMobile && setActiveCardIndex(index)}
             >
               <Card className="relative overflow-visible bg-transparent border-0 w-full h-full">
               <CardContent className="p-0 relative w-full h-full">
@@ -315,22 +355,22 @@ export const MediaFrameSection = () => {
 
               {/* Decorative vertical vector line on the right - follows the diagonal cut */}
               <div
-                className="absolute -top-[4px] -right-2 w-[102px] h-[561px] pointer-events-none z-10"
+                className="absolute -top-[4px] -right-2 w-[90px] sm:w-[102px] h-[480px] sm:h-[520px] xl:h-[561px] pointer-events-none z-10"
               >
                 <svg
                   className="absolute top-0 right-0 w-full h-full"
-                  viewBox="0 0 102 558"
+                  viewBox={isMobile ? "0 0 102 518" : "0 0 102 558"}
                   preserveAspectRatio="xMidYMid meet"
                 >
                   <defs>
-                    <linearGradient id="vectorGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <linearGradient id={`vectorGradient-${index}`} x1="0%" y1="0%" x2="0%" y2="100%">
                       <stop offset="0%" stopColor="#EBF3D2" />
                       <stop offset="100%" stopColor="#C1F611" />
                     </linearGradient>
                   </defs>
                   <path
-                    d="M 0 0 L 2 1 L 100 100 L 100 558 L 98 558 L 98 102 L 0 3.5 Z"
-                    fill="url(#vectorGradient)"
+                    d={isMobile ? "M 0 0 L 2 1 L 100 100 L 100 538 L 98 538 L 98 102 L 0 3.5 Z" : "M 0 0 L 2 1 L 100 100 L 100 558 L 98 558 L 98 102 L 0 3.5 Z"}
+                    fill={`url(#vectorGradient-${index})`}
                   />
                 </svg>
               </div>
@@ -338,19 +378,19 @@ export const MediaFrameSection = () => {
               {/* Gradient Background - Separate layer */}
               <div
                 ref={(el) => (gradientRefs.current[index] = el)}
-                className="absolute overflow-hidden left-[1px] bottom-[1px] w-[calc(100%-2px)] h-[449px] bg-[linear-gradient(3deg,rgba(0,0,0,1)_13%,rgba(0,0,0,1)_46%,rgba(3,8,11,0.57)_70%,rgba(66,101,119,0)_100%)] z-[5] pointer-events-none"
+                className="absolute overflow-hidden left-[1px] bottom-[1px] w-[calc(100%-2px)] h-[380px] sm:h-[420px] xl:h-[449px] bg-[linear-gradient(3deg,rgba(0,0,0,1)_13%,rgba(0,0,0,1)_46%,rgba(3,8,11,0.57)_70%,rgba(66,101,119,0)_100%)] z-[5] pointer-events-none"
               />
 
               {/* Content Container - Above gradient */}
               <div
                 ref={(el) => (containerRefs.current[index] = el)}
-                className="absolute overflow-hidden left-[1px] bottom-[1px] flex flex-col items-start justify-end w-[calc(100%-2px)] h-[449px] pb-[28.44px] px-[28.44px] z-[6]"
+                className="absolute overflow-hidden left-[1px] bottom-[1px] flex flex-col items-start justify-end w-[calc(100%-2px)] h-[380px] sm:h-[420px] xl:h-[449px] pb-5 sm:pb-6 xl:pb-[28.44px] px-5 sm:px-6 xl:px-[28.44px] z-[6]"
               >
-                <div className="flex flex-col gap-[4.44px] w-full">
+                <div className="flex flex-col gap-1 sm:gap-[4.44px] w-full">
                   {/* Title - Slides down on inactive cards */}
                   <h3
                     ref={(el) => (titleRefs.current[index] = el)}
-                    className="w-full [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-[#ffffff] tracking-[0] text-[28.4px] leading-[34.1px]"
+                    className="w-full [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-[#ffffff] tracking-[0] text-xl sm:text-2xl xl:text-[28.4px] leading-tight xl:leading-[34.1px]"
                    style={{
             fontFamily: "'Hitmarker Normal', sans-serif",
             fontWeight: 700,
@@ -362,9 +402,9 @@ export const MediaFrameSection = () => {
                   {/* Content - Slides down when inactive */}
                   <div
                     ref={(el) => (contentRefs.current[index] = el)}
-                    className="flex flex-col items-start justify-center w-full gap-[14.22px]"
+                    className="flex flex-col items-start justify-center w-full gap-3 sm:gap-[14.22px]"
                   >
-                    <p className="w-full [font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-[#ffffff] tracking-[-0.14px] text-[14.2px] leading-[22.7px]">
+                    <p className="w-full [font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-[#ffffff] tracking-[-0.14px] text-sm sm:text-base xl:text-[14.2px] leading-relaxed xl:leading-[22.7px]">
                       {game.description}
                     </p>
 
