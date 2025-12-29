@@ -113,35 +113,14 @@ export const MediaFrameSection = () => {
     };
   }, []);
 
-  // Animate cards and content when active card changes
+  // Animate cards and content when active card changes (Desktop only)
   useEffect(() => {
-    // Skip animations on mobile - all cards should be active
+    // Skip all animations on mobile - mobile has separate cards
     if (isMobile) {
-      // Set all elements to active state on mobile
-      cardRefs.current.forEach((card) => {
-        if (card) gsap.set(card, { scale: 1 });
-      });
-
-      imageRefs.current.forEach((image) => {
-        if (image) gsap.set(image, { opacity: 1 });
-      });
-
-      contentRefs.current.forEach((content) => {
-        if (content) gsap.set(content, { y: 0, opacity: 1 });
-      });
-
-      gradientRefs.current.forEach((gradient) => {
-        if (gradient) gsap.set(gradient, { opacity: 1, y: 0 });
-      });
-
-      titleRefs.current.forEach((title) => {
-        if (title) gsap.set(title, { y: 0, opacity: 1 });
-      });
-
       return;
     }
 
-    // Desktop animations
+    // Desktop animations only
     cardRefs.current.forEach((card, index) => {
       if (card) {
         const isActive = index === activeCardIndex;
@@ -314,18 +293,103 @@ export const MediaFrameSection = () => {
         </h2>
       </div>
 
+      {/* Mobile Cards - Always Active, No GSAP */}
+      <div className="flex xl:hidden flex-col justify-center items-center gap-6 px-4" data-aos="zoom-in-up" data-aos-delay="0">
+        {gamesData.map((game, index) => (
+          <div
+            key={`mobile-${game.id}`}
+            className="relative overflow-visible bg-transparent border-0 w-full max-w-[380px] sm:max-w-[400px] md:max-w-[420px] h-[480px] sm:h-[520px]"
+          >
+            <Card className="relative overflow-visible bg-transparent border-0 w-full h-full">
+              <CardContent className="p-0 relative w-full h-full">
+                {/* Gradient border container with clipped corner */}
+                <div
+                  className="absolute inset-0 p-[1px] bg-[linear-gradient(180deg,#EBF3D2_0%,#C1F611_100%)] z-[1]"
+                  style={{
+                    clipPath: "polygon(0 0, calc(100% - 100px) 0, 100% 100px, 100% 100%, 0 100%)",
+                  }}
+                >
+                  {/* Inner container with clipped corner */}
+                  <div
+                    className="w-full h-full bg-black relative z-[2]"
+                    style={{
+                      clipPath: "polygon(0 0, calc(100% - 100px) 0, 100% 100px, 100% 100%, 0 100%)",
+                    }}
+                  >
+                    {/* Background image - Always full opacity */}
+                    <img
+                      className="absolute inset-0 w-full h-full object-cover z-[3] opacity-100"
+                      alt={game.title}
+                      src={game.image}
+                    />
+                  </div>
+                </div>
+
+                {/* Decorative vertical vector line on the right */}
+                <div className="absolute -top-[4px] -right-2 w-[90px] sm:w-[102px] h-[480px] sm:h-[520px] pointer-events-none z-10">
+                  <svg
+                    className="absolute top-0 right-0 w-full h-full"
+                    viewBox="0 0 102 518"
+                    preserveAspectRatio="xMidYMid meet"
+                  >
+                    <defs>
+                      <linearGradient id={`vectorGradient-mobile-${index}`} x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stopColor="#EBF3D2" />
+                        <stop offset="100%" stopColor="#C1F611" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M 0 0 L 2 1 L 100 100 L 100 538 L 98 538 L 98 102 L 0 3.5 Z"
+                      fill={`url(#vectorGradient-mobile-${index})`}
+                    />
+                  </svg>
+                </div>
+
+                {/* Gradient Background - Always visible */}
+                <div className="absolute overflow-hidden left-[1px] bottom-[1px] w-[calc(100%-2px)] h-[380px] sm:h-[420px] bg-[linear-gradient(3deg,rgba(0,0,0,1)_13%,rgba(0,0,0,1)_46%,rgba(3,8,11,0.57)_70%,rgba(66,101,119,0)_100%)] z-[5] pointer-events-none opacity-100" />
+
+                {/* Content Container - Always visible */}
+                <div className="absolute overflow-hidden left-[1px] bottom-[1px] flex flex-col items-start justify-end w-[calc(100%-2px)] h-[380px] sm:h-[420px] pb-5 sm:pb-6 px-5 sm:px-6 z-[6]">
+                  <div className="flex flex-col gap-1 sm:gap-[4.44px] w-full">
+                    {/* Title - Always visible */}
+                    <h3
+                      className="w-full [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-[#ffffff] tracking-[0] text-xl sm:text-2xl leading-tight opacity-100"
+                      style={{
+                        fontFamily: "'Hitmarker Normal', sans-serif",
+                        fontWeight: 700,
+                      }}
+                    >
+                      {game.title}
+                    </h3>
+
+                    {/* Content - Always visible */}
+                    <div className="flex flex-col items-start justify-center w-full gap-3 sm:gap-[14.22px] opacity-100">
+                      <p className="w-full [font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-[#ffffff] tracking-[-0.14px] text-sm sm:text-base leading-relaxed">
+                        {game.description}
+                      </p>
+                      <SolidButton2 text="GET NOTIFIED" />
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop Cards - With GSAP Animations */}
       <div
-        className="flex flex-col xl:flex-row justify-center items-center xl:items-end gap-6 xl:gap-0 px-4 xl:px-0"
-        onMouseLeave={() => !isMobile && setActiveCardIndex(1)}
+        className="hidden xl:flex flex-row justify-center items-end gap-0 px-0"
+        onMouseLeave={() => setActiveCardIndex(1)}
         data-aos="zoom-in-up" data-aos-delay="0"
       >
         {gamesData.map((game, index) => {
           return (
             <div
-              key={game.id}
+              key={`desktop-${game.id}`}
               ref={(el) => (cardRefs.current[index] = el)}
-              className="relative overflow-visible bg-transparent border-0 w-full max-w-[380px] sm:max-w-[400px] md:max-w-[420px] xl:max-w-none xl:w-[427.42px] h-[480px] sm:h-[520px] xl:h-[558.04px] cursor-pointer"
-              onMouseEnter={() => !isMobile && setActiveCardIndex(index)}
+              className="relative overflow-visible bg-transparent border-0 w-[427.42px] h-[558.04px] cursor-pointer"
+              onMouseEnter={() => setActiveCardIndex(index)}
             >
               <Card className="relative overflow-visible bg-transparent border-0 w-full h-full">
               <CardContent className="p-0 relative w-full h-full">
@@ -355,22 +419,22 @@ export const MediaFrameSection = () => {
 
               {/* Decorative vertical vector line on the right - follows the diagonal cut */}
               <div
-                className="absolute -top-[4px] -right-2 w-[90px] sm:w-[102px] h-[480px] sm:h-[520px] xl:h-[561px] pointer-events-none z-10"
+                className="absolute -top-[4px] -right-2 w-[102px] h-[561px] pointer-events-none z-10"
               >
                 <svg
                   className="absolute top-0 right-0 w-full h-full"
-                  viewBox={isMobile ? "0 0 102 518" : "0 0 102 558"}
+                  viewBox="0 0 102 558"
                   preserveAspectRatio="xMidYMid meet"
                 >
                   <defs>
-                    <linearGradient id={`vectorGradient-${index}`} x1="0%" y1="0%" x2="0%" y2="100%">
+                    <linearGradient id={`vectorGradient-desktop-${index}`} x1="0%" y1="0%" x2="0%" y2="100%">
                       <stop offset="0%" stopColor="#EBF3D2" />
                       <stop offset="100%" stopColor="#C1F611" />
                     </linearGradient>
                   </defs>
                   <path
-                    d={isMobile ? "M 0 0 L 2 1 L 100 100 L 100 538 L 98 538 L 98 102 L 0 3.5 Z" : "M 0 0 L 2 1 L 100 100 L 100 558 L 98 558 L 98 102 L 0 3.5 Z"}
-                    fill={`url(#vectorGradient-${index})`}
+                    d="M 0 0 L 2 1 L 100 100 L 100 558 L 98 558 L 98 102 L 0 3.5 Z"
+                    fill={`url(#vectorGradient-desktop-${index})`}
                   />
                 </svg>
               </div>
@@ -378,19 +442,19 @@ export const MediaFrameSection = () => {
               {/* Gradient Background - Separate layer */}
               <div
                 ref={(el) => (gradientRefs.current[index] = el)}
-                className="absolute overflow-hidden left-[1px] bottom-[1px] w-[calc(100%-2px)] h-[380px] sm:h-[420px] xl:h-[449px] bg-[linear-gradient(3deg,rgba(0,0,0,1)_13%,rgba(0,0,0,1)_46%,rgba(3,8,11,0.57)_70%,rgba(66,101,119,0)_100%)] z-[5] pointer-events-none"
+                className="absolute overflow-hidden left-[1px] bottom-[1px] w-[calc(100%-2px)] h-[449px] bg-[linear-gradient(3deg,rgba(0,0,0,1)_13%,rgba(0,0,0,1)_46%,rgba(3,8,11,0.57)_70%,rgba(66,101,119,0)_100%)] z-[5] pointer-events-none"
               />
 
               {/* Content Container - Above gradient */}
               <div
                 ref={(el) => (containerRefs.current[index] = el)}
-                className="absolute overflow-hidden left-[1px] bottom-[1px] flex flex-col items-start justify-end w-[calc(100%-2px)] h-[380px] sm:h-[420px] xl:h-[449px] pb-5 sm:pb-6 xl:pb-[28.44px] px-5 sm:px-6 xl:px-[28.44px] z-[6]"
+                className="absolute overflow-hidden left-[1px] bottom-[1px] flex flex-col items-start justify-end w-[calc(100%-2px)] h-[449px] pb-[28.44px] px-[28.44px] z-[6]"
               >
-                <div className="flex flex-col gap-1 sm:gap-[4.44px] w-full">
+                <div className="flex flex-col gap-[4.44px] w-full">
                   {/* Title - Slides down on inactive cards */}
                   <h3
                     ref={(el) => (titleRefs.current[index] = el)}
-                    className="w-full [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-[#ffffff] tracking-[0] text-xl sm:text-2xl xl:text-[28.4px] leading-tight xl:leading-[34.1px]"
+                    className="w-full [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-[#ffffff] tracking-[0] text-[28.4px] leading-[34.1px]"
                    style={{
             fontFamily: "'Hitmarker Normal', sans-serif",
             fontWeight: 700,
@@ -402,9 +466,9 @@ export const MediaFrameSection = () => {
                   {/* Content - Slides down when inactive */}
                   <div
                     ref={(el) => (contentRefs.current[index] = el)}
-                    className="flex flex-col items-start justify-center w-full gap-3 sm:gap-[14.22px]"
+                    className="flex flex-col items-start justify-center w-full gap-[14.22px]"
                   >
-                    <p className="w-full [font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-[#ffffff] tracking-[-0.14px] text-sm sm:text-base xl:text-[14.2px] leading-relaxed xl:leading-[22.7px]">
+                    <p className="w-full [font-family:'Plus_Jakarta_Sans',Helvetica] font-normal text-[#ffffff] tracking-[-0.14px] text-[14.2px] leading-[22.7px]">
                       {game.description}
                     </p>
 

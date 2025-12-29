@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { StyledCard } from "@/components/StyledCard";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -34,15 +34,21 @@ const features = [
 ];
 
 export const WireframeDisplaySection = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
   const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
   const progressBarRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!sectionRef.current) return;
 
     const ctx = gsap.context(() => {
+      const scrollDistance = features.length * 650; // Match pin distance to slide count so the next section can't overlap
+
+      // Determine start position based on screen size
+      const isMobile = window.innerWidth < 1024; // lg breakpoint
+      const startPosition = isMobile ? "center center+=20" : "center center+=50";
+
       // Set initial states
       contentRefs.current.forEach((content, index) => {
         if (!content) return;
@@ -66,12 +72,14 @@ export const WireframeDisplaySection = () => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "center center+=50",
-          end: "+=3000", // Creates a longer scroll distance for the animations
+          start: startPosition,
+          end: `+=${scrollDistance}`, // Creates a longer scroll distance for the animations
           scrub: 1,
-          pin: true, // Pin the section while scrolling
+          pin: sectionRef.current, // Pin the section while scrolling
           pinSpacing: true, // Ensure proper spacing
           anticipatePin: 1,
+          invalidateOnRefresh: true,
+          refreshPriority: 1, // Ensure this pin runs early so later triggers position correctly
         },
       });
 
@@ -220,6 +228,9 @@ export const WireframeDisplaySection = () => {
 
       // Add a hold period at the end to show the last slide fully before unpinning
       tl.to({}, { duration: 0.3, ease: "none" });
+
+      // Recalculate all ScrollTriggers after pinning so later animations stay in sync
+      ScrollTrigger.refresh();
     }, sectionRef);
 
     return () => {
@@ -228,8 +239,11 @@ export const WireframeDisplaySection = () => {
   }, []);
 
   return (
-    <section className="relative w-full bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)] overflow-hidden">
-      <div ref={sectionRef} className="relative">
+    <section
+      ref={sectionRef}
+      className="relative z-10 w-full bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)] overflow-hidden"
+    >
+      <div className="relative z-10">
         <div className="container mx-auto px-4 py-12 sm:px-6 sm:py-16 md:px-12 md:py-24 lg:px-24 lg:py-32 xl:px-[200px] xl:py-[200px]">
           <div className="flex flex-col gap-2 sm:gap-3 mb-6 sm:mb-8 xl:mb-[31px]">
             <div className="overflow-hidden" data-aos="slide-down" data-aos-delay="0">
