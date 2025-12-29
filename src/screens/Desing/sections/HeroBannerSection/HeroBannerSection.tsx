@@ -47,7 +47,7 @@ export const HeroBannerSection = () => {
             data-aos-delay="0">
           <h2
 
-            className="text-white text-[32px] sm:text-[45px] md:text-[55px] lg:text-[65px] xl:text-[75px] text-center leading-[100%] small-caps"
+            className="text-white text-[36px] sm:text-[45px] md:text-[55px] lg:text-[65px] xl:text-[75px] text-center leading-[100%] small-caps"
             style={{
               fontFamily: "'Hitmarker Normal', sans-serif",
               fontWeight: 700,
@@ -58,7 +58,7 @@ export const HeroBannerSection = () => {
 
           <h2
 
-            className="text-[#B6F500] text-[32px] sm:text-[45px] md:text-[55px] lg:text-[65px] xl:text-[75px] text-center leading-[100%] small-caps"
+            className="text-[#B6F500] text-[36px] sm:text-[45px] md:text-[55px] lg:text-[65px] xl:text-[75px] text-center leading-[100%] small-caps"
             style={{
               fontFamily: "'Hitmarker Normal', sans-serif",
               fontWeight: 700,
@@ -70,7 +70,7 @@ export const HeroBannerSection = () => {
         </div>
         <div className="overflow-hidden mt-1 sm:mt-1.5 md:mt-2">
           <h3
-            className="text-white text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl tracking-wide text-center"
+            className="text-white text-xl sm:text-lg md:text-xl lg:text-2xl xl:text-3xl tracking-wide text-center"
             style={{
               fontFamily: "'Hitmarker Normal', sans-serif",
               fontWeight: 400,
@@ -85,7 +85,7 @@ export const HeroBannerSection = () => {
 
       {/* Hero paragraph */}
       <div className="overflow-hidden max-w-[90%] sm:max-w-[500px] md:max-w-[550px] lg:max-w-[600px] mb-6 sm:mb-7 md:mb-8 px-2 sm:px-0">
-        <p className="font-normal text-white text-xs sm:text-sm md:text-base lg:text-[16px] leading-5 sm:leading-6 md:leading-6"
+        <p className="font-normal text-white text-sm sm:text-sm md:text-base lg:text-[16px] leading-5 sm:leading-6 md:leading-6"
           style={{
             fontFamily: "'Manrope', sans-serif",
           }}

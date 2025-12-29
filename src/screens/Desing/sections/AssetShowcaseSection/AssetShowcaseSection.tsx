@@ -85,7 +85,7 @@ export const AssetShowcaseSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-[70vh] xl:h-screen bg-black overflow-hidden"
+      className="relative w-full h-[80vh] sm:h-screen bg-black overflow-hidden"
     >
       <div
         ref={gradientRef}

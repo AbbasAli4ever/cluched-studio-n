@@ -127,7 +127,7 @@ export const FeaturedGameSection: React.FC = () => {
         {/* Top fade effect */}
       </div>
 
-      <div className="w-full max-w-[90%] sm:max-w-[85%] md:max-w-[750px] lg:max-w-[900px] xl:max-w-[1040px] flex flex-col items-center gap-6 sm:gap-8 md:gap-10 xl:gap-[50px] relative z-10 px-4 sm:px-0" >
+      <div className="w-full sm:max-w-[85%] md:max-w-[750px] lg:max-w-[900px] xl:max-w-[1040px] flex flex-col items-center gap-6 sm:gap-8 md:gap-10 xl:gap-[50px] relative z-10 px-4 sm:px-0" >
         <div className="overflow-hidden">
         <h2  className="w-full  bg-[linear-gradient(180deg,rgba(235,243,210,1)_0%,rgba(193,246,17,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-transparent text-[28px] sm:text-[36px] md:text-[44px] lg:text-[50px] xl:text-[56px] text-center tracking-[0] leading-[1.3] xl:leading-[72.8px]"
          style={{
@@ -139,7 +139,7 @@ export const FeaturedGameSection: React.FC = () => {
         </h2>
         </div>
 
-        <div className="w-full relative h-[300px] sm:h-[400px] md:h-[480px] lg:h-[560px] xl:h-[624px] overflow-hidden border border-solid border-transparent [border-image:linear-gradient(0deg,rgba(255,255,255,0.3)_0%,rgba(153,153,153,0)_100%)_1]" data-aos="zoom-in-up" data-aos-delay="0">
+        <div className="w-full relative h-[500px] sm:h-[400px] md:h-[480px] lg:h-[560px] xl:h-[624px] overflow-hidden border border-solid border-transparent [border-image:linear-gradient(0deg,rgba(255,255,255,0.3)_0%,rgba(153,153,153,0)_100%)_1]" data-aos="zoom-in-up" data-aos-delay="0">
           <img
             className="absolute inset-0 w-full h-full object-cover"
             alt="Freepik i want my"
