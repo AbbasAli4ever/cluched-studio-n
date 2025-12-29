@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { SolidButton } from "@/components/SolidButton";
+import { OutlinedButton } from "@/components/OutlinedButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -159,18 +160,24 @@ export const FeaturedGameSection: React.FC = () => {
           >
                 Multihop
               </h3>
-              <p className="font-normal text-xs sm:text-sm md:text-base w-full md:w-auto lg:w-[450px] xl:w-[500px] leading-[1.6] xl:leading-[26px] text-white">
-                Run through fractured worlds while a relentless force chases you across realities. Fast-paced. Cinematic. Endless.
+              <p className="font-normal text-xs sm:text-sm md:text-base w-full md:w-auto lg:w-[450px] xl:w-[400px] leading-[1.6] xl:leading-[26px] text-white">
+                Run through fractured worlds while a relentless force chases you across realities.
               </p>
             </div>
 
             {/* Right side - Button */}
-            <div data-aos="fade-up" data-aos-delay="200" className="w-full md:w-auto">
+            <div data-aos="fade-up" data-aos-delay="200" className="w-full flex gap-1 sm:gap-2 md:w-auto">
+              <OutlinedButton
+                text="OFFICIAL WEBSITE"
+                icon="/icon-1.svg"
+                href="/games/multihop"
+              />
               <SolidButton
                 text="PLAY NOW"
                 icon="/vector.svg"
                 href="https://play.google.com/store/apps/details?id=com.SwiftNine.ProjectDellingr"
               />
+              
             </div>
           </div>
         </div>
