@@ -12,24 +12,24 @@ const features = [
     title: "One Studio. Endless Play.",
     description:
       "Multiple games, one seamless studio. Jump in instantly with zero friction, pick a game and you're playing in seconds.",
-    image: "/slideimg1.png",
+    image: "/slider1.png",
   },
   {
     title: "Immersive & Polished Experiences",
     description:
       "Bold visuals, fluid animations, cinematic sound, and responsive controls come together for gameplay that feels smooth, fair, and deeply engaging.",
-    image: "/slideimg2.png",
+    image: "/slider2.png",
   },
   {
     title: "Always Fresh, Always Fun",
     description: "New games, updates, and challenges keep things exciting.",
-    image: "/game-1.png",
+    image: "/slider3.png",
   },
   {
     title: "Gaming that moves with you",
     description:
       "From quick sessions to deep play, across phones, computers, and consoles, optimized performance lets your games follow your mood and your device, no lag, no limits, just smooth, immersive gameplay that feels right every time you play.",
-    image: "/game-1.png",
+    image: "/slider4.png",
   },
 ];
 
