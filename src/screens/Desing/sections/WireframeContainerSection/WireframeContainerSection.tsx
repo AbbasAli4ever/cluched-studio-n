@@ -10,16 +10,16 @@ const testimonials = [
   {
     quote:
       "Smooth gameplay and super addictive. Easily one of the best runner games I've played",
-    name: "Sofian Arshad",
-    location: "Pakistan",
+    name: "James Smith",
+    location: "United States",
     avatar: "/ellipse-3.png",
     fallback: "SA",
     background: "/feedback1-2x-1.png",
   },
   {
     quote: "Great controls, fun levels, and runs perfectly on my phone",
-    name: "Waseem",
-    location: "Pakistan",
+    name: "Emily Johnson",
+    location: "Italy",
     avatar: "/ellipse-3-2.png",
     fallback: "W",
     background: "/feedback1@2x 1.png",
@@ -27,8 +27,8 @@ const testimonials = [
   {
     quote:
       "Can't stop playing! The progression system keeps me coming back every day.",
-    name: "Muhammad Bilal",
-    location: "Pakistan",
+    name: "Oliver Brown",
+    location: "France",
     avatar: "/ellipse-3.png",
     fallback: "SA",
     background: "/feedback1@2x 1 (1).png",

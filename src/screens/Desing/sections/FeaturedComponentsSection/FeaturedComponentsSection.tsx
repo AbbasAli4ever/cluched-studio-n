@@ -31,9 +31,9 @@ export const FeaturedComponentsSection = () => {
       return () => clearInterval(interval);
     }, []);
   return (
-    <section id="about" className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[url('/component-5.png')] bg-cover bg-center bg-no-repeat before:absolute before:inset-0 before:bg-[linear-gradient(180deg,rgba(0,0,0,0)_5%,rgba(0,0,0,0.81)_59%,rgba(0,0,0,0.95)_85%)] before:pointer-events-none">
+    <section id="about" className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-x-hidden overflow-y-hidden bg-[url('/component-5.png')] bg-cover bg-center bg-no-repeat before:absolute before:inset-0 before:bg-[linear-gradient(180deg,rgba(0,0,0,0)_5%,rgba(0,0,0,0.81)_59%,rgba(0,0,0,0.95)_85%)] before:pointer-events-none">
       {/* Our Mission Text - Vertical on Left - Hidden on mobile/tablet, visible on xl+ */}
-      <div className="hidden xl:block absolute top-1/3 left-8 -translate-x-1/4 -rotate-90 opacity-5 [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-[#ffffff] text-[38px] text-center tracking-[11.02px] leading-[49.4px] whitespace-nowrap z-0"
+      <div className="hidden xl:block absolute top-1/3 left-0 -translate-x-1/4 -rotate-90 opacity-5 [font-family:'Hitmarker_Normal-Bold',Helvetica] font-bold text-[#ffffff] text-[38px] text-center tracking-[11.02px] leading-[49.4px] whitespace-nowrap z-0"
         style={{
           fontFamily: "'Hitmarker Normal', sans-serif",
           fontWeight: 700,

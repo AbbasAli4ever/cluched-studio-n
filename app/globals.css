@@ -10,6 +10,13 @@
 }
 
 @font-face {
+  font-family: 'Hitmarker Condensed Bold';
+  src: url('/HitmarkerCondensed-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
   font-family: 'Hitmarker Normal';
   src: url('/HitmarkerNormal-Bold.ttf') format('truetype');
   font-weight: 700;

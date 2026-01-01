@@ -160,13 +160,13 @@ export const FeaturedGameSection: React.FC = () => {
           >
                 Multihop
               </h3>
-              <p className="font-normal text-xs sm:text-sm md:text-base w-full md:w-auto lg:w-[450px] xl:w-[400px] leading-[1.6] xl:leading-[26px] text-white">
+              <p className="font-normal text-xs sm:text-sm md:text-base w-full md:w-auto lg:w-[250px] xl:w-[400px] leading-[1.6] xl:leading-[26px] text-white">
                 Run through fractured worlds while a relentless force chases you across realities.
               </p>
             </div>
 
             {/* Right side - Button */}
-            <div data-aos="fade-up" data-aos-delay="200" className="w-full flex gap-1 sm:gap-2 md:w-auto">
+            <div data-aos="fade-up" data-aos-delay="200" className="w-full flex flex-row md:flex-col lg:flex-row gap-1 sm:gap-2 md:gap-4 lg:gap-2 md:w-auto">
               <OutlinedButton
                 text="OFFICIAL WEBSITE"
                 icon="/icon-1.svg"

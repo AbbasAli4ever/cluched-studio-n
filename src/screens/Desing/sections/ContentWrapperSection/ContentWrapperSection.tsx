@@ -10,27 +10,27 @@ const imageColumns = [
   {
     opacity: "opacity-50",
     images: [
-      { src: "/rectangle-25-2.png", alt: "Rectangle" },
       { src: "/rectangle-23.png", alt: "Rectangle" },
-      { src: "/rectangle-22-2.png", alt: "Rectangle" },
-      { src: "/rectangle-25.png", alt: "Rectangle" },
+      { src: "/rectangle-23.png", alt: "Rectangle" },
+      { src: "/rectangle-23.png", alt: "Rectangle" },
+      { src: "/rectangle-23.png", alt: "Rectangle" },
     ],
   },
   {
     opacity: "opacity-50",
     images: [
       { src: "/rectangle-23.png", alt: "Rectangle" },
-      { src: "/rectangle-26.png", alt: "Rectangle" },
       { src: "/rectangle-23.png", alt: "Rectangle" },
-      { src: "/rectangle-26.png", alt: "Rectangle" },
+      { src: "/rectangle-23.png", alt: "Rectangle" },
+      { src: "/rectangle-23.png", alt: "Rectangle" },
     ],
   },
   {
     opacity: "opacity-50",
     images: [
-      { src: "/rectangle-22-2.png", alt: "Rectangle" },
-      { src: "/rectangle-23-2.png", alt: "Rectangle" },
-      { src: "/rectangle-25-2.png", alt: "Rectangle" },
+      { src: "/rectangle-23.png", alt: "Rectangle" },
+      { src: "/rectangle-23.png", alt: "Rectangle" },
+      { src: "/rectangle-23.png", alt: "Rectangle" },
     ],
   },
 ];

@@ -10,7 +10,7 @@ import Link from "next/link";
 const blogPosts = [
   {
     slug: "casual-games-stress-relievers",
-    image: "/Rectangle39.png",
+    image: "/high-angle-hands-holding-controller.jpg",
     title: "Why Casual Games Are the Best Stress Relievers",
     description:
       "Life is loud. The notifications never stop; the days fly by, and it seems nearly impossible to find the time to truly unplug.",
@@ -24,7 +24,7 @@ const blogPosts = [
   },
   {
     slug: "cross-platform-gaming-future",
-    image: "/Rectangle39.png",
+    image: "/gamer-playing-online-game-smart-phone-dark-room-e-sport-games-compilation-internet-championship-person.jpg",
     title: "Why cross-platform gaming is the future",
     description:
       "The world of gaming is changing rapidly, and the trend is clear: gamers want freedom",
@@ -104,7 +104,7 @@ export const BlogSection = ()  => {
     };
   }, []);
   return (
-    <section ref={sectionRef} className="relative w-full pt-12 sm:pt-16 md:pt-20 xl:pt-24 pb-24 sm:pb-32 md:pb-40 xl:pb-48 bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)]">
+    <section ref={sectionRef} className="relative overflow-hidden w-full pt-12 sm:pt-16 md:pt-20 xl:pt-24 pb-24 sm:pb-32 md:pb-40 xl:pb-48 bg-[linear-gradient(180deg,rgba(14,14,14,1)_0%,rgba(0,0,0,1)_100%)]">
       <div className=" mx-auto px-4">
          <div className="relative w-full max-w-[1440px] mx-auto">
             {/* Left strips - Hidden on mobile, visible on larger screens */}

@@ -64,9 +64,9 @@ export const Header = () => {
   };
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50">
+    <div className="fixed top-0 left-0 w-full px-0 sm:px-4 xl:px-[150px] right-0 z-50">
       {/* Main Header */}
-      <header className="mx-auto mt-4 md:mt-8 w-[calc(100%-1.5rem)] md:w-full max-w-[1148px] flex items-center justify-between backdrop-blur-md px-4 md:px-6 py-3 md:py-0 rounded-xl md:rounded-none bg-black/40 md:bg-transparent border border-white/5 md:border-none">
+      <header className="mx-auto mt-4 md:mt-8 w-[calc(100%-1.5rem)] md:w-full flex items-center justify-between backdrop-blur-md px-4 md:px-6 py-3 md:py-0 rounded-xl md:rounded-none bg-black/40 md:bg-transparent border border-white/5 md:border-none">
         <Link href="/" className="flex-shrink-0">
           <div className="relative w-[100px] h-[39px] md:w-[141px] md:h-[55px] bg-[url(/image--clutched-studio-.png)] bg-contain bg-no-repeat bg-center cursor-pointer transition-transform hover:scale-105" />
         </Link>

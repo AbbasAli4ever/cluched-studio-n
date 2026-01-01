@@ -9,10 +9,10 @@ import { SolidButton2 } from "@/components/SolidButton2";
 const gamesData = [
   {
     id: 1,
-    title: "Neon Runners",
+    title: "Chrono Blades",
     description:
       "Race through cyberpunk streets in this high-speed action game.",
-    image: "/game-1.png",
+    image: "/multihop/slide3.jpg",
     vector: "/vector-36-1.svg",
     size: "small",
   },
@@ -27,10 +27,10 @@ const gamesData = [
   },
   {
     id: 3,
-    title: "Void Legends",
+    title: "Mystic Skies",
     description:
       "Explore the mysteries of space in this epic adventure game.",
-    image: "/game-1.png",
+    image: "/multihop/slide1.jpg",
     vector: "/vector-36-1.svg",
     size: "small",
   },
@@ -294,11 +294,11 @@ export const MediaFrameSection = () => {
       </div>
 
       {/* Mobile Cards - Always Active, No GSAP */}
-      <div className="flex xl:hidden flex-col justify-center items-center gap-6 px-4" data-aos="zoom-in-up" data-aos-delay="0">
+      <div className="xl:hidden grid grid-cols-1 lg:grid-cols-2 justify-center items-center gap-6 px-4" data-aos="zoom-in-up" data-aos-delay="0">
         {gamesData.map((game, index) => (
           <div
             key={`mobile-${game.id}`}
-            className="relative overflow-visible bg-transparent border-0 w-full max-w-[380px] sm:max-w-[400px] md:max-w-[420px] h-[480px] sm:h-[520px]"
+            className="relative overflow-visible bg-transparent border-0 w-full mx-auto max-w-[380px] sm:max-w-[400px] md:max-w-[420px] h-[480px] sm:h-[520px]"
           >
             <Card className="relative overflow-visible bg-transparent border-0 w-full h-full">
               <CardContent className="p-0 relative w-full h-full">

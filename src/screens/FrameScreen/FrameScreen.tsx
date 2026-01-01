@@ -14,7 +14,7 @@ export const FrameScreen = (): JSX.Element => {
       <HeroSection />
       <MainContentSection />
       <KeyFeaturesSection />
-      <UpcomingGamesSection />
+        <UpcomingGamesSection />
       <CallToActionSection />
       <FooterSection />
     </div>

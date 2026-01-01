@@ -12,13 +12,13 @@ const features = [
     title: "One Studio. Endless Play.",
     description:
       "Multiple games, one seamless studio. Jump in instantly with zero friction, pick a game and you're playing in seconds.",
-    image: "/game-1.png",
+    image: "/slideimg1.png",
   },
   {
     title: "Immersive & Polished Experiences",
     description:
       "Bold visuals, fluid animations, cinematic sound, and responsive controls come together for gameplay that feels smooth, fair, and deeply engaging.",
-    image: "/game-1.png",
+    image: "/slideimg2.png",
   },
   {
     title: "Always Fresh, Always Fun",
