@@ -10,26 +10,27 @@ const imageColumns = [
   {
     opacity: "opacity-50",
     images: [
+      { src: "/multihop/slide1.jpg", alt: "Rectangle" },
       { src: "/rectangle-23.png", alt: "Rectangle" },
-      { src: "/rectangle-23.png", alt: "Rectangle" },
-      { src: "/rectangle-23.png", alt: "Rectangle" },
-      { src: "/rectangle-23.png", alt: "Rectangle" },
+      { src: "/multihop/slide3.jpg", alt: "Rectangle" },
+      { src: "/slider1.png", alt: "Rectangle" },
     ],
   },
   {
     opacity: "opacity-50",
     images: [
-      { src: "/rectangle-23.png", alt: "Rectangle" },
-      { src: "/rectangle-23.png", alt: "Rectangle" },
-      { src: "/rectangle-23.png", alt: "Rectangle" },
-      { src: "/rectangle-23.png", alt: "Rectangle" },
+      
+      { src: "/slider1.png", alt: "Rectangle" },
+      { src: "/slider2.png", alt: "Rectangle" },
+      { src: "/multihop/slide1.jpg", alt: "Rectangle" },
+      { src: "/slider1.png", alt: "Rectangle" },
     ],
   },
   {
     opacity: "opacity-50",
     images: [
-      { src: "/rectangle-23.png", alt: "Rectangle" },
-      { src: "/rectangle-23.png", alt: "Rectangle" },
+      { src: "/slider3.png", alt: "Rectangle" },
+      { src: "/slider4.png", alt: "Rectangle" },
       { src: "/rectangle-23.png", alt: "Rectangle" },
     ],
   },
